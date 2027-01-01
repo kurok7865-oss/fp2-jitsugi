@@ -1,4 +1,4 @@
-const CACHE_NAME = "fp2-jitsugi-pwa-v91";
+const CACHE_NAME = "fp2-jitsugi-pwa-v107";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
