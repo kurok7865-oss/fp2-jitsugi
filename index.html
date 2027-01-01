@@ -7,10 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FP2実技" />
-  <link rel="manifest" href="./manifest.json?v=146" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=146" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=146" />
+  <meta name="apple-mobile-web-app-title" content="FP2実技200" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231cc997'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23042218'%3EFP2%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231cc997'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23042218'%3EFP2%3C/text%3E%3C/svg%3E" />
   <title>FP2級 実技演習アプリ（日本FP協会・資産設計提案業務）全300問</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -461,32 +460,35 @@
       background: rgba(251, 113, 133, 0.24) !important;
       color: #fb7185 !important;
     }
-        /* Minimizable Calculator */
-    #calcPanel { transition: width 0.18s ease, padding 0.18s ease; }
+        /* Minimizable & Resizable Calculator (synced numerically with 学科 fp2_quiz_app.html) */
+    #calcPanel {
+      box-sizing: border-box;
+      --calc-scale: 1;
+      transition: width 0.18s ease, padding 0.18s ease;
+    }
+    #calcPanel:not(.hidden) {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #calcPanel > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
     #calcPanel.minimized {
       width: 11.5rem !important;
       padding: 0.45rem 0.6rem !important;
+      gap: 0.35rem;
     }
     #calcPanel.minimized #calcKeys { display: none !important; }
     #calcPanel.minimized #calcDisplay {
       font-size: 0.9rem !important;
       padding: 0.25rem 0.5rem !important;
-      margin-top: 0.35rem !important;
     }
-    #calcPanel.minimized #calcHeaderTitle {
-      display: none;
-    }
-    #calcPanel.minimized #calcHeaderMiniTitle {
-      display: inline !important;
-    }
-        /* Resizable Calculator Corner Handle */
-    #calcPanel {
-      --calc-scale: 1;
-    }
+    #calcPanel.minimized #calcHeaderTitle { display: none; }
+    #calcPanel.minimized #calcHeaderMiniTitle { display: inline !important; }
     #calcPanel.resizing { transition: none !important; }
     #calcPanel:not(.hidden):not(.minimized) {
-      display: flex;
-      flex-direction: column;
       overflow: hidden;
     }
     #calcPanel:not(.minimized) #calcKeys {
@@ -495,10 +497,35 @@
       overflow-y: auto;
       align-content: stretch;
     }
+    #calcDisplay {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      margin: 0;
+      text-align: right;
+      line-height: 1.25;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      border-radius: 10px;
+      outline: none;
+    }
     #calcPanel:not(.minimized) #calcDisplay {
       font-size: calc(1.125rem * var(--calc-scale));
-      padding: calc(0.38rem * var(--calc-scale)) calc(0.6rem * var(--calc-scale));
+      padding: calc(0.45rem * var(--calc-scale)) calc(0.75rem * var(--calc-scale));
       flex-shrink: 0;
+    }
+    #calcKeys button {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+      border-radius: 10px;
+      font-weight: 700;
     }
     #calcPanel:not(.minimized) #calcKeys button {
       font-size: calc(0.85rem * var(--calc-scale));
@@ -823,9 +850,10 @@
     }
     .stats-kpi-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 13px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 12px 13px;
+      gap: 0;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
@@ -833,7 +861,7 @@
     }
     html.dark .stats-kpi-card {
       background: #131e30;
-      border-color: #25334a;
+      border-color: rgba(51, 65, 85, 0.65);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
     .stats-kpi-label {
@@ -841,7 +869,8 @@
       align-items: center;
       gap: 5px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      line-height: 1.25;
       color: #64748b;
     }
     html.dark .stats-kpi-label {
@@ -1505,12 +1534,116 @@
       body .text-\[28px\] { font-size: 32.5px !important; }
       body .text-\[32px\] { font-size: 37px !important; }
       body .text-\[36px\] { font-size: 42px !important; }
-      #homeBottomNav .home-nav-btn { font-size: 11.5px !important; }
+      #homeBottomNav > div { padding-top: 8px !important; padding-bottom: 4px !important; }
+      #homeBottomNav .home-nav-btn { font-size: 12px !important; gap: 3px !important; padding: 6px 2px !important; }
+      #homeBottomNav .home-nav-btn svg { width: 24px !important; height: 24px !important; }
+      header > div { height: 62px !important; }
+      #homeBtn img { height: 24px !important; }
+      #homeBtn .fp2-brand-word { font-size: 24px !important; }
+      #homeBtn .fp2-brand-badge { font-size: 12px !important; padding: 3.5px 8px !important; }
+      #calcToggleBtn, #openGoalModalBtn { font-size: 12.5px !important; padding: 7px 13px !important; }
+      #calcToggleBtn svg, #openGoalModalBtn svg { width: 16px !important; height: 16px !important; }
+      #examCountdownPill { padding: 6px 14px !important; }
+      #homeAnalysisBtn { padding: 7px 14px !important; }
+      #qsOmakaseBtn, #qsReviewBtn, #qsRandomBtn, #qsBookmarkBtn {
+        padding: 16.5px !important;
+        gap: 16px !important;
+        border-radius: 18px !important;
+      }
+      #qsOmakaseBtn > div:first-child,
+      #qsReviewBtn > div:first-child,
+      #qsRandomBtn > div:first-child,
+      #qsBookmarkBtn > div:first-child {
+        width: 52px !important;
+        height: 52px !important;
+        border-radius: 14px !important;
+      }
+      #qsOmakaseBtn > div:first-child svg,
+      #qsReviewBtn > div:first-child svg,
+      #qsRandomBtn > div:first-child svg,
+      #qsBookmarkBtn > div:first-child svg {
+        width: 24px !important;
+        height: 24px !important;
+      }
+      #homeView > * + * { margin-top: 16px !important; }
+      #homeView > .bg-white,
+      #homeView > .dark\:bg-\[\#181f29\] {
+        padding: 18px !important;
+        border-radius: 18px !important;
+      }
+      #homeView .w-\[16px\].h-\[16px\] {
+        width: 19px !important;
+        height: 19px !important;
+      }
+      #homeView .h-\[10px\] { height: 12px !important; }
+      #homeView .h-\[4px\] { height: 5px !important; }
+      #homeView > .space-y-\[10px\] > * + * { margin-top: 12px !important; }
+      #homeCategoryPickGrid { gap: 10px !important; }
+      #homeView { padding-bottom: 102px !important; }
       .stats-seg-btn { font-size: 15px !important; }
       .cs-seg-btn { font-size: 13.5px !important; }
       .stats-kpi-label { font-size: 12.5px !important; }
+      .byotore-nav-prev,
+      .byotore-nav-next {
+        height: 52px !important;
+        font-size: 15px !important;
+        border-radius: 16px !important;
+      }
+      .byotore-nav-row {
+        padding: 0 2px 12px !important;
+      }
+      /* 全ページ・全モーダル・カスタム出題・設定ポップオーバー standalone 統一拡大 */
+      .mastery-btn .m-title { font-size: 15px !important; }
+      .mastery-btn .m-sub { font-size: 12px !important; }
+      .byotore-sheet-act { font-size: 15px !important; }
+      .memo-ox-btn { font-size: 11.5px !important; height: 23px !important; width: 23px !important; }
+      .home-settings-heading { font-size: 13.5px !important; }
+      .home-settings-item { font-size: 16.5px !important; }
+      .home-settings-icon { font-size: 18.5px !important; width: 36px !important; height: 36px !important; }
+      .home-settings-chevron { font-size: 18.5px !important; }
+      .study-modal-label { font-size: 15px !important; }
+      .trend-modal-card { font-size: 16px !important; }
+      .trend-modal-head { font-size: 18px !important; }
+      .trend-close-btn { font-size: 18px !important; width: 34px !important; height: 34px !important; }
+      .trend-period-row, .trend-select { font-size: 15.5px !important; }
+      .trend-seg-btn { font-size: 15px !important; }
+      .trend-legend { font-size: 14px !important; }
+      .trend-week-head { font-size: 14.5px !important; }
+      .trend-cell-date, .trend-cell-diff { font-size: 13px !important; }
+      .trend-cell-val { font-size: 15.5px !important; }
+      .cs-head, .cs-sub-head { font-size: 19.5px !important; }
+      .cs-info-icon { font-size: 21px !important; }
+      .cs-info-title, .cs-row-title, .cs-toggle-title, .custom-count-opt { font-size: 17px !important; }
+      .cs-info-desc, .cs-sec-label, .cs-toggle-count { font-size: 14.5px !important; }
+      .cs-row-icon { font-size: 17.5px !important; width: 35px !important; height: 35px !important; }
+      .cs-row-val { font-size: 16px !important; }
+      .cs-row-chev { font-size: 19.5px !important; }
+      .cs-start-btn, .cs-sheet-title { font-size: 18px !important; }
+      .cs-back-btn { font-size: 15.5px !important; }
     }
-  </style>
+  
+    /* === 4-choice right-half answer / left-half persistent blue toggle === */
+    @media (hover: hover) and (pointer: fine) {
+      .opt-unanswered-row:hover {
+        border-color: rgba(37, 99, 235, 0.6);
+        background-color: rgba(37, 99, 235, 0.08);
+      }
+      html.dark .opt-unanswered-row:hover {
+        border-color: rgba(96, 165, 250, 0.7);
+        background-color: rgba(59, 130, 246, 0.12);
+      }
+    }
+    .left-tap-selected {
+      border-color: #2563eb !important;
+      background-color: rgba(37, 99, 235, 0.12) !important;
+      transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    }
+    html.dark .left-tap-selected {
+      border-color: #60a5fa !important;
+      background-color: rgba(59, 130, 246, 0.18) !important;
+    }
+    /* === End 4-choice tap area === */
+</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 min-h-screen pb-[88px] transition-colors">
@@ -1820,41 +1953,41 @@
       <!-- 2x3 KPI Grid (隙間トレ v41〜v44準拠) -->
       <div class="grid grid-cols-2 gap-2.5">
         <div class="stats-kpi-card">
-          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>解答数</div>
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>解答数</div>
           <div class="mt-2 h-[26px] flex items-baseline">
             <span id="statsKpiAnswers" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">問</small>
           </div>
           <div id="statsKpiAnswersSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">1日平均 0.0問</div>
         </div>
         <div class="stats-kpi-card">
-          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習時間</div>
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習時間</div>
           <div id="statsKpiTime" class="mt-2 h-[26px] flex items-baseline text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">秒</small></div>
           <div id="statsKpiTimeSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">1日平均 0.0分</div>
         </div>
         <div class="stats-kpi-card">
-          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>進捗率</div>
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>進捗率</div>
           <div class="mt-2 h-[26px] flex items-baseline">
             <span id="statsKpiProg" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">+0.0</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
           </div>
           <div id="statsKpiProgSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">1日平均 0.0%</div>
         </div>
         <div class="stats-kpi-card">
-          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習日数</div>
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習日数</div>
           <div class="mt-2 h-[26px] flex items-baseline">
             <span id="statsKpiDays" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0</span><small id="statsKpiDaysUnit" style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:3px;">/ 7日</small>
           </div>
-          <div id="statsKpiDaysSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">最大連続 0日</div>
+          <div id="statsKpiDaysSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3]" style="color:#34dfb0;">最大連続 0日</div>
         </div>
         <div class="stats-kpi-card">
-          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>正答率</div>
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>正答率</div>
           <div class="mt-2 h-[26px] flex items-baseline">
-            <span id="statsKpiAcc" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-[#047857] dark:text-[#0bd599]">--</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
+            <span id="statsKpiAcc" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">—</span><small id="statsKpiAccUnit" style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;display:none;">%</small>
           </div>
           <div id="statsKpiAccSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">先週比 --</div>
         </div>
         <button type="button" id="openTrendModalBtn" class="stats-kpi-card stats-kpi-btn">
-          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習推移分析</div>
-          <div class="mt-2 h-[26px] flex items-center text-[15px] font-black leading-[1.15] text-slate-900 dark:text-white">グラフで見る ›</div>
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習推移分析</div>
+          <div class="mt-2 h-[26px] flex items-center text-[13px] font-black leading-[1.15] text-slate-900 dark:text-white">グラフで見る ›</div>
           <div class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">問題数・正解率・週別表</div>
         </button>
       </div>
@@ -2237,7 +2370,7 @@
   </div>
 
   <!-- Calculator Floating Panel -->
-  <div id="calcPanel" class="hidden fixed bottom-4 right-4 z-40 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3 space-y-2.5 select-none">
+  <div id="calcPanel" class="hidden fixed bottom-4 right-4 z-40 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3 select-none">
     <div id="calcHeader" class="flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing py-0.5 touch-none" title="ドラッグして移動">
       <div class="flex items-center gap-1.5 min-w-0">
         <span class="text-slate-400 dark:text-slate-500 text-xs leading-none" aria-hidden="true">⋮⋮</span>
@@ -2250,7 +2383,7 @@
         <button id="calcCloseBtn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-bold px-1" aria-label="電卓を閉じる">×</button>
       </div>
     </div>
-    <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right font-mono text-lg font-bold px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+    <input id="calcDisplay" type="text" readonly value="0" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100" />
     <div id="calcKeys" class="grid grid-cols-4 gap-1.5 text-sm font-semibold pb-3">
       <button data-k="C" class="py-2 rounded-lg bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200">C</button>
       <button data-k="BS" class="py-2 rounded-lg bg-slate-200 dark:bg-slate-700">⌫</button>
@@ -9757,7 +9890,7 @@
         choiceOrder.forEach((idx, dispIdx) => {
           const label = q.choices[idx];
           const btn = document.createElement('div');
-          let style = 'bg-white dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#1cc997]/70 hover:bg-[#1cc997]/10 text-slate-900 dark:text-slate-100';
+          let style = 'opt-unanswered-row bg-white dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100' + ((!showExplain && selected === undefined && state.leftMarks && state.leftMarks[q.id] && state.leftMarks[q.id][idx]) ? ' left-tap-selected' : '');
           let badgeStyle = 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
 
           if (showExplain) {
@@ -9841,7 +9974,25 @@
             if (toastMsg) showToast(toastMsg);
             if (!alreadySame && session.mode === 'practice') scrollToExplanation();
           };
-          btn.addEventListener('click', selectChoice);
+          btn.addEventListener('click', (e) => {
+            if (!showExplain && selected === undefined && e.detail > 0) {
+              const rect = btn.getBoundingClientRect();
+              if (e.clientX < rect.left + rect.width / 2) {
+                if (!state.leftMarks || typeof state.leftMarks !== 'object') state.leftMarks = {};
+                if (!state.leftMarks[q.id]) state.leftMarks[q.id] = {};
+                if (state.leftMarks[q.id][idx]) {
+                  delete state.leftMarks[q.id][idx];
+                  btn.classList.remove('left-tap-selected');
+                } else {
+                  state.leftMarks[q.id][idx] = true;
+                  btn.classList.add('left-tap-selected');
+                }
+                saveState();
+                return;
+              }
+            }
+            selectChoice();
+          });
           btn.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -10029,16 +10180,20 @@
 
     // Calculator logic
     let calcExpr = '';
+    function setCalcDisplay(disp, text) {
+      if (!disp) return;
+      disp.value = text;
+    }
     function handleCalcKey(k) {
       const disp = document.getElementById('calcDisplay');
       if (k === 'C') {
         calcExpr = '';
-        disp.value = '0';
+        setCalcDisplay(disp, '0');
         return;
       }
       if (k === 'BS') {
         calcExpr = calcExpr.slice(0, -1);
-        disp.value = calcExpr || '0';
+        setCalcDisplay(disp, calcExpr || '0');
         return;
       }
       if (k === '=') {
@@ -10048,13 +10203,13 @@
           const result = Function(`"use strict"; return (${safe})`)();
           if (Number.isFinite(result)) {
             calcExpr = String(Math.round(result * 100000) / 100000);
-            disp.value = calcExpr;
+            setCalcDisplay(disp, calcExpr);
           } else {
-            disp.value = 'Error';
+            setCalcDisplay(disp, 'Error');
             calcExpr = '';
           }
         } catch {
-          disp.value = 'Error';
+          setCalcDisplay(disp, 'Error');
           calcExpr = '';
         }
         return;
@@ -10064,13 +10219,13 @@
           const v = parseFloat(calcExpr);
           if (!Number.isNaN(v)) {
             calcExpr = String(v / 100);
-            disp.value = calcExpr;
+            setCalcDisplay(disp, calcExpr);
           }
         } catch {}
         return;
       }
       calcExpr += k;
-      disp.value = calcExpr;
+      setCalcDisplay(disp, calcExpr);
     }
 
     // Event bindings
@@ -11816,7 +11971,9 @@
         document.getElementById('statsKpiAnswersSub').textContent = `1日平均 ${(cur.answers / Math.max(1, daysDenom)).toFixed(1)}問`;
 
         const curAcc = cur.answers > 0 ? (cur.correct / cur.answers) * 100 : null;
-        document.getElementById('statsKpiAcc').textContent = curAcc !== null ? curAcc.toFixed(1) : '--';
+        document.getElementById('statsKpiAcc').textContent = curAcc !== null ? curAcc.toFixed(1) : '—';
+        const accUnitEl = document.getElementById('statsKpiAccUnit');
+        if (accUnitEl) accUnitEl.style.display = curAcc !== null ? '' : 'none';
         if (prev && prev.answers > 0 && curAcc !== null) {
           const prevAcc = (prev.correct / prev.answers) * 100;
           const diff = curAcc - prevAcc;
@@ -12421,13 +12578,6 @@
         }
       });
     })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=146', { scope: './' }).then(reg => { if (reg && reg.update) reg.update().catch(() => {}); }).catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
