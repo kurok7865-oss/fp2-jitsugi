@@ -8,9 +8,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FP2実技" />
-  <link rel="manifest" href="./manifest.json?v=127" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=127" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=127" />
+  <link rel="manifest" href="./manifest.json?v=128" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=128" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=128" />
   <title>FP2級 実技演習アプリ（日本FP協会・資産設計提案業務）全300問</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -1468,10 +1468,6 @@
         </div>
         <div class="w-full h-[10px] bg-slate-200 dark:bg-[#0f141c] rounded-full overflow-hidden mt-[14px]">
           <div id="todayGoalBar" class="h-full bg-gradient-to-r from-[#1cc997] to-[#34d399] rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div class="flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400 mt-[12px]">
-          <span>解答数（収録 300問・正答率 <span id="statAccuracy" class="font-semibold text-[#1cc997]">-</span>）</span>
-          <span id="statAnswered" class="font-bold text-slate-900 dark:text-slate-100 tabular-nums text-[14px]">0</span>
         </div>
       </div>
 
@@ -7218,10 +7214,6 @@
       const bmCntEl = document.getElementById('qsBookmarkCount');
       if (bmCntEl) bmCntEl.textContent = flaggedCount;
 
-      document.getElementById('statAnswered').textContent = answeredIds.length;
-      document.getElementById('statAccuracy').textContent = answeredIds.length
-        ? `${Math.round((correctCount / answeredIds.length) * 100)}%`
-        : '-';
       document.getElementById('statWrong').textContent = wrongCount;
       const totalPct = QUESTIONS.length ? ((answeredIds.length / QUESTIONS.length) * 100).toFixed(1) : '0.0';
       const hpLabel = document.getElementById('homeProgressLabel');
@@ -12356,7 +12348,7 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=127', { scope: './' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=128', { scope: './' }).catch(() => {});
       });
     }
   </script>
