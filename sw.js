@@ -1,10 +1,10 @@
-const CACHE_NAME = "fp2-jitsugi-pwa-v128";
+const CACHE_NAME = "fp2-jitsugi-pwa-v129";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./manifest.json?v=128",
-  "./icon-192.png?v=128",
-  "./icon-512.png?v=128"
+  "./manifest.json?v=129",
+  "./icon-192.png?v=129",
+  "./icon-512.png?v=129"
 ];
 
 self.addEventListener("install", (event) => {

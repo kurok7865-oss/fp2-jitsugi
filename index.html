@@ -8,9 +8,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FP2実技" />
-  <link rel="manifest" href="./manifest.json?v=128" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=128" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=128" />
+  <link rel="manifest" href="./manifest.json?v=129" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=129" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=129" />
   <title>FP2級 実技演習アプリ（日本FP協会・資産設計提案業務）全300問</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -7108,17 +7108,6 @@
       if (tdEl) tdEl.textContent = todayDone;
       if (tgEl) tgEl.textContent = target;
       if (tbEl) tbEl.style.width = `${pct}%`;
-      let noteEl = document.getElementById('todayGoalCalcNote');
-      if (!noteEl && tbEl && tbEl.parentElement) {
-        noteEl = document.createElement('div');
-        noteEl.id = 'todayGoalCalcNote';
-        noteEl.className = 'text-[11px] font-bold text-emerald-600 dark:text-[#0bd599] mt-1';
-        tbEl.parentElement.insertAdjacentElement('afterend', noteEl);
-      }
-      if (noteEl) {
-        noteEl.textContent = goalNote;
-        noteEl.classList.toggle('hidden', !goalNote);
-      }
       if (cdEl) {
         if (g.examDate) {
           const today = new Date();
@@ -12348,7 +12337,7 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=128', { scope: './' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=129', { scope: './' }).catch(() => {});
       });
     }
   </script>
