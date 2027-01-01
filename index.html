@@ -8,9 +8,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FP2実技" />
-  <link rel="manifest" href="./manifest.json?v=129" />
-  <link rel="icon" type="image/png" href="./icon-192.png?v=129" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=129" />
+  <link rel="manifest" href="./manifest.json?v=146" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=146" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=146" />
   <title>FP2級 実技演習アプリ（日本FP協会・資産設計提案業務）全300問</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -827,6 +827,9 @@
       border-radius: 18px;
       padding: 13px 14px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
     }
     html.dark .stats-kpi-card {
       background: #131e30;
@@ -837,7 +840,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #64748b;
     }
@@ -871,12 +874,10 @@
       text-align: left;
       font-family: inherit;
       cursor: pointer;
-      background: linear-gradient(135deg, rgba(28, 201, 151, 0.14), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(28, 201, 151, 0.38);
       transition: background 0.15s ease, transform 0.1s ease;
     }
     .stats-kpi-btn:active {
-      background: rgba(28, 201, 151, 0.22);
+      opacity: 0.9;
       transform: scale(0.98);
     }
     .trend-modal-backdrop {
@@ -1089,7 +1090,7 @@
       border: 1px solid rgba(51, 65, 85, 0.7);
       border-radius: 12px;
       padding: 3px;
-      gap: 2px;
+      gap: 3px;
     }
     html:not(.dark) .cs-seg {
       background: #e2e8f0;
@@ -1097,19 +1098,23 @@
     }
     .cs-seg-btn {
       flex: 1 1 auto;
+      min-width: 0;
       background: transparent;
       border: none;
       color: #94a3b8;
       font-size: 12px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 9px;
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
       text-align: center;
       transition: background 0.15s, color 0.15s;
+    }
+    .cs-seg-btn[data-mode="bookmark"] {
+      flex: 1.25 1 auto;
     }
     html:not(.dark) .cs-seg-btn { color: #475569; }
     .cs-seg-btn.active,
@@ -1268,23 +1273,70 @@
       gap: 6px;
       margin-bottom: 12px;
     }
-    .cs-count-opt {
+    /* 学科 v132 統一：3設定シート共通トグル・縦並び選択肢 */
+    .custom-sheet-toggle {
+      width: 46px;
+      min-width: 46px;
+      height: 26px;
+      padding: 0;
+      margin: 0;
+      border-radius: 9999px;
+      box-sizing: border-box;
+      border: 1px solid #475569;
+      background: #334155;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      flex-shrink: 0;
+    }
+    .custom-sheet-toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      transform: translateX(0);
+      transition: transform 0.18s ease, background 0.18s ease;
+      pointer-events: none;
+    }
+    .custom-sheet-toggle[aria-checked="true"] {
+      background: #0bd599;
+      border-color: #0bd599;
+    }
+    .custom-sheet-toggle[aria-checked="true"] .custom-sheet-toggle-knob {
+      transform: translateX(20px);
+      background: #ffffff;
+    }
+    .custom-count-opt {
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(71, 85, 105, 0.5);
-      background: #1b263b;
-      color: #e2e8f0;
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 800;
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      background: #182234;
+      color: #f1f5f9;
+      text-align: center;
       font-family: inherit;
       cursor: pointer;
-      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .cs-count-opt.active {
-      background: rgba(11, 213, 153, 0.18);
+    .custom-count-opt.is-selected {
+      background: rgba(11, 213, 153, 0.14);
       border-color: #0bd599;
       color: #0bd599;
+    }
+    html:not(.dark) .custom-count-opt {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    html:not(.dark) .custom-count-opt.is-selected {
+      background: rgba(11, 213, 153, 0.12);
+      border-color: #0bd599;
+      color: #047857;
     }
 
     /* Fullscreen sub-overlay (学習タグ / 出題テーマ) */
@@ -1406,6 +1458,58 @@
       border: 1px solid rgba(167, 139, 250, 0.42);
       color: #c4b5fd;
     }
+    /* 「今日の実績」分析ボタン（隙間 v97 準拠・緑系） */
+    #homeAnalysisBtn {
+      background: rgba(11, 213, 153, 0.12);
+      border: 1px solid rgba(11, 213, 153, 0.45);
+      color: #047857;
+    }
+    #homeAnalysisBtn:hover {
+      background: rgba(11, 213, 153, 0.24);
+    }
+    html.dark #homeAnalysisBtn {
+      background: rgba(11, 213, 153, 0.14);
+      border: 1px solid rgba(11, 213, 153, 0.35);
+      color: #34dfb0;
+    }
+    html.dark #homeAnalysisBtn:hover {
+      background: rgba(11, 213, 153, 0.24);
+    }
+
+    /* インストール済みPWA表示時のみ全ページ文字サイズを拡大（学科 v118 準拠） */
+    @media (display-mode: standalone) {
+      html {
+        font-size: 26.4px !important; /* 元の 21.33px から約 1.24倍 */
+      }
+      body .text-\[9\.5px\] { font-size: 11px !important; }
+      body .text-\[10px\] { font-size: 11.5px !important; }
+      body .text-\[10\.5px\] { font-size: 12px !important; }
+      body .text-\[11px\] { font-size: 13px !important; }
+      body .text-\[11\.5px\] { font-size: 13.5px !important; }
+      body .text-\[12px\] { font-size: 14px !important; }
+      body .text-\[12\.5px\] { font-size: 14.5px !important; }
+      body .text-\[13px\] { font-size: 15px !important; }
+      body .text-\[13\.5px\] { font-size: 15.5px !important; }
+      body .text-\[14px\] { font-size: 16px !important; }
+      body .text-\[14\.5px\] { font-size: 17px !important; }
+      body .text-\[15px\] { font-size: 17.5px !important; }
+      body .text-\[15\.5px\] { font-size: 18px !important; }
+      body .text-\[16px\] { font-size: 18.5px !important; }
+      body .text-\[17px\] { font-size: 19.5px !important; }
+      body .text-\[18px\] { font-size: 21px !important; }
+      body .text-\[19px\] { font-size: 22px !important; }
+      body .text-\[20\.5px\] { font-size: 24px !important; }
+      body .text-\[21px\] { font-size: 24.5px !important; }
+      body .text-\[22px\] { font-size: 25.5px !important; }
+      body .text-\[26px\] { font-size: 30px !important; }
+      body .text-\[28px\] { font-size: 32.5px !important; }
+      body .text-\[32px\] { font-size: 37px !important; }
+      body .text-\[36px\] { font-size: 42px !important; }
+      #homeBottomNav .home-nav-btn { font-size: 11.5px !important; }
+      .stats-seg-btn { font-size: 15px !important; }
+      .cs-seg-btn { font-size: 13.5px !important; }
+      .stats-kpi-label { font-size: 12.5px !important; }
+    }
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1416,7 +1520,7 @@
     <div class="max-w-2xl mx-auto px-[12px] sm:px-[20px] h-[56px] flex items-center justify-between gap-[8px]">
       <div class="flex items-center shrink-0">
         <button id="homeBtn" type="button" class="inline-flex items-center gap-[6px] text-left hover:opacity-85 transition whitespace-nowrap" aria-label="FP2 実技 ホーム">
-          <img src="data:image/png;base64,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" alt="" class="h-[21px] w-auto shrink-0 rounded-[2px] block" />
+          <img src="data:image/png;base64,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" alt="" class="h-[21px] w-auto shrink-0 block" />
           <span class="fp2-brand-word text-[21px] font-black italic tracking-[-0.03em] whitespace-nowrap leading-none pr-[2px] inline-block">FP<span class="fp2-brand-num">2</span></span>
           <span class="fp2-brand-badge text-[10.5px] font-extrabold tracking-[0.12em] px-[7px] py-[3px] rounded-full whitespace-nowrap leading-none">実技</span>
         </button>
@@ -1431,7 +1535,7 @@
           <span>電卓</span>
         </button>
         <button id="openGoalModalBtn" type="button" class="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full text-[11px] font-bold whitespace-nowrap bg-slate-100 dark:bg-[#162133] text-slate-700 dark:text-slate-100 border border-slate-300 dark:border-[#2d3b52] hover:bg-slate-200 dark:hover:bg-[#1e2c42] transition">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[#7c3aed] dark:text-[#a78bfa]"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span>試験日</span>
         </button>
       </div>
@@ -1460,8 +1564,8 @@
             <span id="examCountdownPill" class="w-full inline-flex items-center justify-center px-[12px] py-[4px] rounded-full text-[12px] font-bold bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/30 whitespace-nowrap leading-none">
               今日の目標数！
             </span>
-            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-full text-[12px] font-bold tracking-[0.04em] bg-gradient-to-r from-indigo-500/20 via-violet-500/20 to-purple-500/20 hover:from-indigo-500/30 hover:via-violet-500/30 hover:to-purple-500/30 text-indigo-700 dark:text-violet-200 border border-indigo-400/40 dark:border-violet-400/40 shadow-sm whitespace-nowrap leading-none transition active:scale-[0.98]">
-              <svg class="w-[14px] h-[14px] text-indigo-500 dark:text-violet-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-full text-[12px] font-bold tracking-[0.04em] shadow-sm whitespace-nowrap leading-none transition active:scale-[0.98]">
+              <svg class="w-[14px] h-[14px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
               <span>分析</span>
             </button>
           </div>
@@ -1645,7 +1749,7 @@
           <div class="cs-info-icon" id="csInfoIcon">✨</div>
           <div>
             <div class="cs-info-title" id="csInfoTitle">学習状況に応じて出題します</div>
-            <div class="cs-info-desc" id="csInfoDesc">あなたの学習状況に応じて、新しい問題と復習問題をバランスよく出題します。</div>
+            <div class="cs-info-desc" id="csInfoDesc">選択した条件（テーマ・タグ）から、優先度順にバランスよく出題します。</div>
           </div>
         </div>
 
@@ -1717,41 +1821,41 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>解答数</div>
-          <div class="mt-2 flex items-baseline">
+          <div class="mt-2 h-[26px] flex items-baseline">
             <span id="statsKpiAnswers" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">問</small>
           </div>
-          <div id="statsKpiAnswersSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">1日平均 0.0問</div>
+          <div id="statsKpiAnswersSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">1日平均 0.0問</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習時間</div>
-          <div id="statsKpiTime" class="mt-2 text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">秒</small></div>
-          <div id="statsKpiTimeSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">1日平均 0.0分</div>
+          <div id="statsKpiTime" class="mt-2 h-[26px] flex items-baseline text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">秒</small></div>
+          <div id="statsKpiTimeSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">1日平均 0.0分</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>進捗率</div>
-          <div class="mt-2 flex items-baseline">
+          <div class="mt-2 h-[26px] flex items-baseline">
             <span id="statsKpiProg" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">+0.0</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
           </div>
-          <div id="statsKpiProgSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">1日平均 0.0%</div>
+          <div id="statsKpiProgSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">1日平均 0.0%</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習日数</div>
-          <div class="mt-2 flex items-baseline">
+          <div class="mt-2 h-[26px] flex items-baseline">
             <span id="statsKpiDays" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0</span><small id="statsKpiDaysUnit" style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:3px;">/ 7日</small>
           </div>
-          <div id="statsKpiDaysSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">最大連続 0日</div>
+          <div id="statsKpiDaysSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">最大連続 0日</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>正答率</div>
-          <div class="mt-2 flex items-baseline">
-            <span id="statsKpiAcc" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">--</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
+          <div class="mt-2 h-[26px] flex items-baseline">
+            <span id="statsKpiAcc" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-[#047857] dark:text-[#0bd599]">--</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
           </div>
-          <div id="statsKpiAccSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">先週比 --</div>
+          <div id="statsKpiAccSub" class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">先週比 --</div>
         </div>
-        <button type="button" id="openTrendModalBtn" class="stats-kpi-card stats-kpi-btn flex flex-col justify-between">
-          <div class="stats-kpi-label" style="color:#5eead4;">📈 学習推移分析</div>
-          <div class="mt-2 text-[15px] font-black leading-tight text-white">グラフで見る ›</div>
-          <div class="mt-1.5 text-[10.5px] font-bold text-slate-400">問題数・正解率・週別表</div>
+        <button type="button" id="openTrendModalBtn" class="stats-kpi-card stats-kpi-btn">
+          <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習推移分析</div>
+          <div class="mt-2 h-[26px] flex items-center text-[15px] font-black leading-[1.15] text-slate-900 dark:text-white">グラフで見る ›</div>
+          <div class="mt-1.5 text-[10.5px] font-bold leading-[1.3] text-slate-500 dark:text-slate-400">問題数・正解率・週別表</div>
         </button>
       </div>
 
@@ -1769,7 +1873,7 @@
         <span id="progressText">問1 / 20</span>
         <button id="shuffleChoicesBtn" type="button">🔀 択シャッフル: ON</button>
         <button id="navDrawerBtn" type="button">問題一覧</button>
-        <button id="finishQuizBtn" type="button">採点・結果を見る</button>
+        <button id="finishQuizBtn" type="button">学習終了</button>
       </div>
 
       <!-- Question Card (秒トレ風ヘッダー＋正誤連動左縦バー / 学科v57〜v58統一) -->
@@ -1807,7 +1911,7 @@
           <span id="qStatusPill" class="hidden">未回答</span>
         </div>
 
-        <p id="qStem" class="text-[15px] sm:text-base leading-[1.7] font-medium text-slate-900 dark:text-slate-100 whitespace-pre-line mb-3"></p>
+        <p id="qStem" class="text-xs sm:text-sm leading-[1.7] font-medium text-slate-900 dark:text-slate-100 whitespace-pre-line mb-3"></p>
 
         <!-- Data Exhibit -->
         <div id="qExhibit" class="hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-4 overflow-x-auto scroll-thin text-xs sm:text-sm"></div>
@@ -1822,7 +1926,7 @@
             <div id="expMasteryPill" class="hidden shrink-0 flex flex-col items-center justify-center leading-none gap-[2px]"></div>
           </div>
           <div id="expAnswerMatrixBox" class="hidden"></div>
-          <div id="explanationText" class="text-[15px] sm:text-base leading-[1.7] whitespace-pre-line text-slate-800 dark:text-slate-200"></div>
+          <div id="explanationText" class="text-xs sm:text-sm leading-[1.7] whitespace-pre-line text-slate-800 dark:text-slate-200"></div>
           <div id="optionNotesBox" class="hidden"></div>
         </div>
       </article>
@@ -1958,25 +2062,20 @@
     </section>
 
     <!-- RESULT VIEW -->
-    <section id="resultView" class="hidden space-y-6">
-      <div class="byotore-card rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center shadow-sm">
-        <div id="passBadge" class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-3"></div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight"><span id="resScore">0</span> / <span id="resTotal">40</span> 問正解</h2>
-        <p class="mt-1 text-slate-500 dark:text-slate-400 text-sm">正答率：<span id="resPercent" class="font-bold text-slate-800 dark:text-slate-100">0%</span>（合格基準：60%以上）</p>
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <button id="retryWrongFromResBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">間違えた問題を解き直す</button>
-          <button id="backHomeFromResBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ホームへ戻る</button>
+    <section id="resultView" class="hidden space-y-3.5 pb-8">
+      <div class="byotore-card rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-5 text-center shadow-sm space-y-2.5">
+        <div id="passBadge" class="inline-block px-4 py-1 rounded-full text-[13px] font-bold whitespace-nowrap border"></div>
+        <h2 class="text-[32px] font-extrabold tracking-tight leading-tight tabular-nums whitespace-nowrap"><span id="resScore">0</span> / <span id="resTotal">20</span> 問正解</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-[13px] leading-snug whitespace-nowrap">正答率：<span id="resPercent" class="font-bold text-slate-800 dark:text-slate-100">0%</span>（合格基準：60%以上）</p>
+        <div class="pt-1 flex flex-col items-center gap-2.5">
+          <button id="retryWrongFromResBtn" type="button" class="w-full max-w-[260px] rounded-full py-2.5 text-[14px] font-bold bg-[#e11d48] hover:bg-rose-600 text-white transition shadow-sm">間違えた問題を解き直す</button>
+          <button id="backHomeFromResBtn" type="button" class="px-7 py-2 rounded-full text-[13.5px] font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">ホームへ戻る</button>
         </div>
       </div>
 
-      <div class="byotore-card rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-        <h3 class="text-base font-bold">分野別 正答率</h3>
-        <div id="resCategoryBars" class="space-y-3"></div>
-      </div>
-
-      <div class="byotore-card rounded-[18px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
-        <h3 class="text-base font-bold">解答一覧（タップで解説を確認）</h3>
-        <div id="resQuestionList" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2"></div>
+      <div class="byotore-card rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+        <h3 class="text-[15.5px] font-bold">分野別 正答率</h3>
+        <div id="resCategoryBars" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -2209,7 +2308,7 @@
           <button id="gdriveConnectBtn" type="button" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">
             Google ドライブに接続
           </button>
-          <button id="gdriveSyncNowBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          <button id="gdriveSyncNowBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">
             今すぐ同期
           </button>
           <button id="gdriveDisconnectBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition">
@@ -2241,7 +2340,7 @@
         <div class="text-xs font-semibold text-emerald-300">② 別の端末の履歴を読み込む（上書き）</div>
         <textarea id="importSyncInput" rows="3" placeholder="FP2JSYNC:... のコードを貼り付けてください" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none rounded-lg p-2 text-[11px] text-slate-100 placeholder-slate-500 break-all"></textarea>
         <div class="flex flex-wrap gap-2">
-          <button id="importSyncCodeBtn" type="button" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          <button id="importSyncCodeBtn" type="button" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">
             コードを読み込む
           </button>
           <label class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 cursor-pointer transition">
@@ -2258,45 +2357,48 @@
   <!-- Analytics Modal -->
   <!-- CUSTOM COUNT PICKER -->
   <div id="csCountModal" class="cs-sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="出題数の設定">
-    <div class="cs-sheet-card">
-      <div class="cs-sheet-grab"></div>
-      <div class="cs-sheet-title">≡ 出題数の設定</div>
-      <div class="cs-count-list" id="csCountList">
-        <button type="button" class="cs-count-opt" data-count="10">10問</button>
-        <button type="button" class="cs-count-opt active" data-count="20">20問</button>
-        <button type="button" class="cs-count-opt" data-count="30">30問</button>
-        <button type="button" class="cs-count-opt" data-count="40">40問</button>
-        <button type="button" class="cs-count-opt" data-count="50">50問</button>
-        <button type="button" class="cs-count-opt" data-count="60">60問</button>
+    <div class="w-full max-w-2xl bg-white dark:bg-[#10182b] border-t border-x border-slate-200 dark:border-[#25334a] rounded-t-3xl px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3.5 shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-slate-400/70 dark:bg-slate-600/80 mx-auto"></div>
+      <div class="flex items-center gap-2">
+        <svg class="w-[18px] h-[18px] text-slate-500 dark:text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <div class="text-[16px] font-black text-slate-900 dark:text-white leading-tight">出題数の設定</div>
       </div>
-      <button type="button" class="cs-start-btn" id="csCountSaveBtn">設定する</button>
+      <div class="flex flex-col gap-2" id="csCountList">
+        <button type="button" class="custom-count-opt" data-count="10">10問</button>
+        <button type="button" class="custom-count-opt is-selected" data-count="20">20問</button>
+        <button type="button" class="custom-count-opt" data-count="30">30問</button>
+        <button type="button" class="custom-count-opt" data-count="40">40問</button>
+        <button type="button" class="custom-count-opt" data-count="50">50問</button>
+        <button type="button" class="custom-count-opt" data-count="60">60問</button>
+      </div>
+      <button type="button" id="csCountSaveBtn" class="w-full py-3.5 rounded-2xl bg-[#0bd599] hover:bg-[#2dd4a4] text-white text-[15px] font-extrabold transition">設定する</button>
     </div>
   </div>
 
   <!-- CUSTOM TAGS SUB-OVERLAY -->
-  <div id="csTagModal" class="cs-sub-overlay hidden" role="dialog" aria-modal="true" aria-label="学習タグの設定">
-    <div class="cs-sub-head">学習タグの設定</div>
-    <div class="cs-sub-body">
-      <div class="cs-group" id="csTagList"></div>
+  <div id="csTagModal" class="hidden fixed inset-0 z-[75] bg-[#f1f5f9] dark:bg-[#0b1120] flex flex-col" role="dialog" aria-modal="true" aria-label="学習タグの設定">
+    <div class="flex-1 overflow-y-auto px-4 pt-6 pb-24 max-w-2xl w-full mx-auto">
+      <h2 class="text-[18px] font-black text-slate-900 dark:text-white text-center mb-5">学習タグの設定</h2>
+      <div class="custom-sheet-card bg-white dark:bg-[#131c2b] border border-slate-200 dark:border-slate-700/70 rounded-2xl overflow-hidden" id="csTagList"></div>
     </div>
-    <div class="cs-sub-foot">
-      <button type="button" class="cs-back-btn" id="csTagBackBtn">
-        <span style="font-size:17px;line-height:1;">∨</span>
-        <span>戻る</span>
+    <div class="custom-sheet-footer fixed bottom-0 inset-x-0 bg-white dark:bg-[#0d1422] border-t border-slate-200 dark:border-slate-800/80 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <button type="button" id="csTagBackBtn" class="w-full max-w-2xl mx-auto py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <span class="text-[12px] font-bold leading-none">戻る</span>
       </button>
     </div>
   </div>
 
   <!-- CUSTOM THEMES SUB-OVERLAY -->
-  <div id="csThemeModal" class="cs-sub-overlay hidden" role="dialog" aria-modal="true" aria-label="出題テーマの設定">
-    <div class="cs-sub-head">出題テーマの設定</div>
-    <div class="cs-sub-body">
-      <div class="cs-group" id="csThemeList"></div>
+  <div id="csThemeModal" class="hidden fixed inset-0 z-[75] bg-[#f1f5f9] dark:bg-[#0b1120] flex flex-col" role="dialog" aria-modal="true" aria-label="出題テーマの設定">
+    <div class="flex-1 overflow-y-auto px-4 pt-6 pb-24 max-w-2xl w-full mx-auto">
+      <h2 class="text-[18px] font-black text-slate-900 dark:text-white text-center mb-5">出題テーマの設定</h2>
+      <div class="custom-sheet-card bg-white dark:bg-[#131c2b] border border-slate-200 dark:border-slate-700/70 rounded-2xl overflow-hidden" id="csThemeList"></div>
     </div>
-    <div class="cs-sub-foot">
-      <button type="button" class="cs-back-btn" id="csThemeBackBtn">
-        <span style="font-size:17px;line-height:1;">∨</span>
-        <span>戻る</span>
+    <div class="custom-sheet-footer fixed bottom-0 inset-x-0 bg-white dark:bg-[#0d1422] border-t border-slate-200 dark:border-slate-800/80 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <button type="button" id="csThemeBackBtn" class="w-full max-w-2xl mx-auto py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <span class="text-[12px] font-bold leading-none">戻る</span>
       </button>
     </div>
   </div>
@@ -9252,8 +9354,8 @@
               <div class="flex items-start gap-2.5">
                 <span class="font-bold text-xs text-slate-400 shrink-0 mt-0.5">（${k}）</span>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[15px] sm:text-base text-slate-500 dark:text-slate-400 leading-[1.7]">“${escapeNoteHtml(tripleStmts[k])}”</p>
-                  <div class="text-[15px] sm:text-base leading-[1.7] text-slate-800 dark:text-slate-100">${vHtml} ${bodyHtml}</div>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-[1.7]">“${escapeNoteHtml(tripleStmts[k])}”</p>
+                  <div class="text-xs sm:text-sm leading-[1.7] text-slate-800 dark:text-slate-100">${vHtml} ${bodyHtml}</div>
                 </div>
               </div>
             </div>
@@ -9281,8 +9383,8 @@
               <div class="flex items-start gap-2.5">
                 <span class="exp-num-badge ${badgeCls}">${dispIdx + 1}</span>
                 <div class="flex-1 min-w-0">
-                  <p class="text-[15px] sm:text-base text-slate-500 dark:text-slate-400 leading-[1.7]">“${escapeNoteHtml(choiceText)}”</p>
-                  <div class="text-[15px] sm:text-base leading-[1.7] text-slate-800 dark:text-slate-100">${verdictHtml} ${note}</div>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-[1.7]">“${escapeNoteHtml(choiceText)}”</p>
+                  <div class="text-xs sm:text-sm leading-[1.7] text-slate-800 dark:text-slate-100">${verdictHtml} ${note}</div>
                 </div>
               </div>
             </div>
@@ -9297,7 +9399,7 @@
       const summaryBlockHtml = `
         <div class="mt-2 pt-2.5 border-t border-slate-200 dark:border-slate-800">
           <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">まとめ</div>
-          <p class="text-[16px] sm:text-[17px] text-slate-700 dark:text-slate-200 leading-[1.7]">${highlightDotcomText(summaryText)}</p>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-[1.7]">${highlightDotcomText(summaryText)}</p>
           <p class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-1.5">※ 点線の用語をタップすると Google 検索（FP2級）が開きます。</p>
         </div>
         <div class="mt-3 flex justify-end">
@@ -9630,7 +9732,7 @@
         if (session.mode === 'practice') {
           const checkBtn = document.createElement('button');
           checkBtn.type = 'button';
-          checkBtn.className = 'w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[16px] shadow-sm transition';
+          checkBtn.className = 'w-full py-3 rounded-xl bg-[#0bd599] hover:bg-[#2dd4a4] text-white font-bold text-[16px] shadow-sm transition';
           checkBtn.textContent = showExplain ? 'もう一度答え合わせする' : '答え合わせする';
           checkBtn.addEventListener('click', () => {
             const cur = Array.isArray(state.multiDraft[q.id]) ? state.multiDraft[q.id] : ['', '', ''];
@@ -9839,7 +9941,7 @@
       const nextBtn = document.getElementById('nextBtn');
       if (session.index === total - 1) {
         nextBtn.disabled = false;
-        nextBtn.textContent = (session.mode === 'practice' && selected !== undefined) ? '学習終了 →' : '採点・結果を見る →';
+        nextBtn.textContent = '学習終了 →';
       } else {
         nextBtn.disabled = false;
         nextBtn.textContent = '次の問題 →';
@@ -9851,17 +9953,26 @@
       const qs = session.queue.length ? session.queue : QUESTIONS;
       const correct = qs.filter(q => state.answers[q.id] === q.answer).length;
       const pct = Math.round((correct / qs.length) * 100);
-      const passed = pct >= 60;
+      const hasWrong = qs.some(q => state.answers[q.id] !== q.answer);
 
       document.getElementById('resScore').textContent = correct;
       document.getElementById('resTotal').textContent = qs.length;
       document.getElementById('resPercent').textContent = `${pct}%`;
 
+      const retryBtn = document.getElementById('retryWrongFromResBtn');
+      if (retryBtn) retryBtn.classList.toggle('hidden', !hasWrong);
+
       const passBadge = document.getElementById('passBadge');
-      passBadge.textContent = passed ? '🎉 合格ライン到達（60%以上）' : 'あと一歩！苦手分野を復習しよう';
-      passBadge.className = passed
-        ? 'inline-block px-4 py-1 rounded-full text-sm font-bold mb-3 bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
-        : 'inline-block px-4 py-1 rounded-full text-sm font-bold mb-3 bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200';
+      if (pct >= 80) {
+        passBadge.textContent = '素晴らしい！合格ライン突破';
+        passBadge.className = 'inline-block px-4 py-1 rounded-full text-[13px] font-bold whitespace-nowrap border bg-emerald-500/15 text-emerald-700 border-emerald-500/40 dark:bg-emerald-950/60 dark:text-[#0bd599] dark:border-emerald-500/40';
+      } else if (pct >= 60) {
+        passBadge.textContent = '合格ライン到達！この調子';
+        passBadge.className = 'inline-block px-4 py-1 rounded-full text-[13px] font-bold whitespace-nowrap border bg-sky-500/15 text-sky-700 border-sky-500/40 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-500/40';
+      } else {
+        passBadge.textContent = 'あと一歩！苦手分野を復習しよう';
+        passBadge.className = 'inline-block px-4 py-1 rounded-full text-[13px] font-bold whitespace-nowrap border bg-amber-500/15 text-amber-800 border-amber-500/40 dark:bg-[#3a2818] dark:text-[#f5b942] dark:border-[#78512a]';
+      }
 
       const bars = document.getElementById('resCategoryBars');
       bars.innerHTML = '';
@@ -9873,40 +9984,15 @@
         const row = document.createElement('div');
         row.className = 'space-y-1';
         row.innerHTML = `
-          <div class="flex justify-between text-xs font-semibold">
+          <div class="flex justify-between text-[13px] font-semibold">
             <span>${cat}</span>
-            <span>${ccor} / ${cqs.length}（${cpct}%）</span>
+            <span class="tabular-nums">${ccor} / ${cqs.length} (${cpct}%)</span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-            <div class="h-full ${cpct >= 60 ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${cpct}%"></div>
+            <div class="h-full rounded-full transition-all duration-300" style="width:${cpct}%;background:${cpct >= 60 ? '#0bd599' : '#f43f5e'}"></div>
           </div>
         `;
         bars.appendChild(row);
-      });
-
-      const list = document.getElementById('resQuestionList');
-      list.innerHTML = '';
-      qs.forEach((q, idx) => {
-        const ans = state.answers[q.id];
-        const isCorrect = ans === q.answer;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `py-2 rounded-lg text-xs font-bold border transition ${
-          ans === undefined
-            ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'
-            : isCorrect
-              ? 'bg-emerald-500 text-white border-emerald-500'
-              : 'bg-rose-500 text-white border-rose-500'
-        }`;
-        btn.textContent = `${q.id}${state.flags[q.id] ? '★' : ''}`;
-        btn.addEventListener('click', () => {
-          session.mode = 'practice';
-          session.index = idx;
-          document.getElementById('modeBadge').textContent = '復習モード（即時解説）';
-          renderQuestion();
-          showView('quizView');
-        });
-        list.appendChild(btn);
       });
 
       showView('resultView');
@@ -10702,10 +10788,10 @@
         const uStyle = 'font-size:11.5px;font-weight:700;';
         const kStyle = 'font-size:9.9px;font-weight:700;color:#94a3b8;margin-top:2px;';
         kpiEl.innerHTML = [
-          { v: `${totalAns}`, u: '問', k: '累計解答', c: '#f8fafc' },
-          { v: `${accInt}`, u: '%', k: '正答率', c: '#0bd599' },
-          { v: `${todayAns}`, u: '問', k: '今日の解答', c: '#60a5fa' },
-          { v: `${streak}`, u: '日', k: '連続学習', c: '#f7d164' }
+          { v: `${totalAns}`, u: '問', k: '累計解答', c: '#f1f5f9' },
+          { v: `${accInt}`, u: '%', k: '正答率', c: '#f1f5f9' },
+          { v: `${todayAns}`, u: '問', k: '今日の解答', c: '#f1f5f9' },
+          { v: `${streak}`, u: '日', k: '連続学習', c: '#f1f5f9' }
         ].map(item => `<div style="${cardStyle}"><div style="${vStyle}color:${item.c};">${item.v}<small style="${uStyle}">${item.u}</small></div><div style="${kStyle}">${item.k}</div></div>`).join('');
       }
 
@@ -11978,32 +12064,32 @@
         '相続・事業承継'
       ];
       const CS_TAG_META = {
-        none:    { label: '未学習',  color: '#94a3b8', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#94a3b8" stroke-width="2.2"/><circle cx="12.5" cy="15" r="1.6" fill="#94a3b8"/><circle cx="23.5" cy="15" r="1.6" fill="#94a3b8"/><line x1="13" y1="23" x2="23" y2="23" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        again:   { label: '要復習',  color: '#f88d80', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e56b5d" stroke-width="2.4"/><path d="M11 12.5l4 4m0-4l-4 4M21 12.5l4 4m0-4l-4 4" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 25c1.5-2.2 3.4-3.2 5.5-3.2s4 1 5.5 3.2" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        hard:    { label: 'まだまだ', color: '#f7d164', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e5b32a" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#e5b32a"/><circle cx="23.5" cy="14.5" r="1.8" fill="#e5b32a"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#e5b32a" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#e5b32a" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        good:    { label: 'あと少し',  color: '#34dfb0', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#14b386" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#14b386"/><circle cx="23.5" cy="14.5" r="1.9" fill="#14b386"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#14b386" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        perfect: { label: '完璧',    color: '#7cb7fc', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#4a8fd9" stroke-width="2.4"/><path d="M10.5 15c1-1.6 2.7-1.6 3.8 0M21.7 15c1-1.6 2.7-1.6 3.8 0" stroke="#4a8fd9" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 20.5c1.2 4 3.6 5.8 6.5 5.8s5.3-1.8 6.5-5.8H11.5z" stroke="#4a8fd9" stroke-width="2.1" stroke-linejoin="round"/></svg>' }
+        none:    { label: '未学習',  color: '#cbd5e1', svg: '<svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#cbd5e1" stroke-width="2.2"/><circle cx="12.5" cy="15" r="1.6" fill="#cbd5e1"/><circle cx="23.5" cy="15" r="1.6" fill="#cbd5e1"/><line x1="13" y1="23" x2="23" y2="23" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        again:   { label: '要復習',  color: '#e85d3f', svg: '<svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e85d3f" stroke-width="2.4"/><path d="M11 12.5l4 4m0-4l-4 4M21 12.5l4 4m0-4l-4 4" stroke="#e85d3f" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 25c1.5-2.2 3.4-3.2 5.5-3.2s4 1 5.5 3.2" stroke="#e85d3f" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        hard:    { label: 'まだまだ', color: '#f5c946', svg: '<svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#f5c946" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#f5c946"/><circle cx="23.5" cy="14.5" r="1.8" fill="#f5c946"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#f5c946" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#f5c946" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        good:    { label: 'あと少し',  color: '#0bd599', svg: '<svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#0bd599" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#0bd599"/><circle cx="23.5" cy="14.5" r="1.9" fill="#0bd599"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#0bd599" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        perfect: { label: '完璧',    color: '#60a5fa', svg: '<svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#60a5fa" stroke-width="2.4"/><path d="M10.5 15c1-1.6 2.7-1.6 3.8 0M21.7 15c1-1.6 2.7-1.6 3.8 0" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 20.5c1.2 4 3.6 5.8 6.5 5.8s5.3-1.8 6.5-5.8H11.5z" stroke="#60a5fa" stroke-width="2.1" stroke-linejoin="round"/></svg>' }
       };
       const CS_MODE_INFO = {
         auto: {
           icon: '✨',
           title: '学習状況に応じて出題します',
-          desc: 'あなたの学習状況に応じて、新しい問題と復習問題をバランスよく出題します。'
+          desc: '選択した条件（テーマ・タグ）から、優先度順にバランスよく出題します。'
         },
         review: {
           icon: '↺',
           title: '苦手・復習問題を優先出題します',
-          desc: '要復習・不安のある問題を中心に優先して出題します。効率よく弱点をつぶしたいときにおすすめです。'
+          desc: '要復習・まだまだ・過去に間違えた問題を選択範囲から優先出題します。'
         },
         random: {
           icon: '⇄',
           title: '全範囲から均等に出題します',
-          desc: '学習状況にかかわらず、選んだテーマ・タグの中から各分野バランスよくランダムに出題します。'
+          desc: '学習状況に関係なく、選択範囲から分野均等にランダム出題します。'
         },
         bookmark: {
           icon: '★',
           title: 'ブックマークを出題します',
-          desc: '保存したブックマークの中から、選んだタグ・テーマ・出題数で分野均等に出題します。'
+          desc: '★ブックマーク済みの問題から、選択範囲を分野均等に出題します。'
         }
       };
 
@@ -12065,18 +12151,19 @@
         QUESTIONS.forEach(q => { counts[getCsTag(q.id)]++; });
         const listEl = document.getElementById('csTagList');
         if (!listEl) return;
-        listEl.innerHTML = CS_ALL_TAGS.map(k => {
+        listEl.innerHTML = CS_ALL_TAGS.map((k, i) => {
           const m = CS_TAG_META[k];
           const on = prefs.tags.includes(k);
-          return `<div class="cs-toggle-row" data-cstag="${k}"><div class="cs-toggle-left"><span style="display:inline-flex;flex-shrink:0;">${m.svg}</span><span class="cs-toggle-title" style="color:${m.color};">${m.label}<span class="cs-toggle-count">${counts[k] || 0}問</span></span></div><button type="button" class="cs-toggle-pill ${on ? 'on' : ''}" aria-label="${m.label}切替"></button></div>`;
+          const borderCls = i > 0 ? ' border-t border-slate-200 dark:border-slate-800/80' : '';
+          return `<div class="custom-sheet-row flex items-center justify-between gap-3 px-4 py-3.5${borderCls}" data-cstag="${k}"><div class="flex items-center gap-2.5 min-w-0"><span class="inline-flex shrink-0">${m.svg}</span><span class="text-[14.5px] font-bold whitespace-nowrap" style="color:${m.color};">${m.label}</span><span class="text-[13px] font-bold text-slate-400 tabular-nums whitespace-nowrap">${counts[k] || 0}問</span></div><button type="button" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${m.label}切替" class="custom-sheet-toggle"><span class="custom-sheet-toggle-knob"></span></button></div>`;
         }).join('');
-        listEl.querySelectorAll('.cs-toggle-row').forEach(row => {
+        listEl.querySelectorAll('.custom-sheet-row').forEach(row => {
           row.addEventListener('click', () => {
             const p = loadCustomPrefs();
             const k = row.dataset.cstag;
             const idx = p.tags.indexOf(k);
             if (idx >= 0) {
-              if (p.tags.length <= 1) { showToast('学習タグは1つ以上選んでください'); return; }
+              if (p.tags.length <= 1) { showToast('学習タグは1つ以上選択してください'); return; }
               p.tags.splice(idx, 1);
             } else {
               p.tags.push(k);
@@ -12092,18 +12179,19 @@
         const prefs = loadCustomPrefs();
         const listEl = document.getElementById('csThemeList');
         if (!listEl) return;
-        listEl.innerHTML = CS_THEMES.map(th => {
+        listEl.innerHTML = CS_THEMES.map((th, i) => {
           const on = prefs.themes.includes(th);
           const cnt = QUESTIONS.filter(q => getCsTheme(q) === th).length;
-          return `<div class="cs-toggle-row" data-cstheme="${th}"><div class="cs-toggle-left"><span class="cs-toggle-title">${th}<span class="cs-toggle-count">${cnt}問</span></span></div><button type="button" class="cs-toggle-pill ${on ? 'on' : ''}" aria-label="${th}切替"></button></div>`;
+          const borderCls = i > 0 ? ' border-t border-slate-200 dark:border-slate-800/80' : '';
+          return `<div class="custom-sheet-row flex items-center justify-between gap-3 px-4 py-3.5${borderCls}" data-cstheme="${th}"><div class="flex items-baseline gap-2 min-w-0"><span class="text-[14.5px] font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">${th}</span><span class="text-[13px] font-bold text-slate-400 tabular-nums whitespace-nowrap">${cnt}問</span></div><button type="button" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${th}切替" class="custom-sheet-toggle"><span class="custom-sheet-toggle-knob"></span></button></div>`;
         }).join('');
-        listEl.querySelectorAll('.cs-toggle-row').forEach(row => {
+        listEl.querySelectorAll('.custom-sheet-row').forEach(row => {
           row.addEventListener('click', () => {
             const p = loadCustomPrefs();
             const k = row.dataset.cstheme;
             const idx = p.themes.indexOf(k);
             if (idx >= 0) {
-              if (p.themes.length <= 1) { showToast('出題テーマは1つ以上選んでください'); return; }
+              if (p.themes.length <= 1) { showToast('出題テーマは1つ以上選択してください'); return; }
               p.themes.splice(idx, 1);
             } else {
               p.themes.push(k);
@@ -12166,15 +12254,15 @@
       });
       document.getElementById('csOpenCountBtn')?.addEventListener('click', () => {
         csTempCount = loadCustomPrefs().count;
-        document.querySelectorAll('#csCountList .cs-count-opt').forEach(b => {
-          b.classList.toggle('active', Number(b.dataset.count) === csTempCount);
+        document.querySelectorAll('#csCountList .custom-count-opt').forEach(b => {
+          b.classList.toggle('is-selected', Number(b.dataset.count) === csTempCount);
         });
         document.getElementById('csCountModal')?.classList.remove('hidden');
       });
-      document.querySelectorAll('#csCountList .cs-count-opt').forEach(btn => {
+      document.querySelectorAll('#csCountList .custom-count-opt').forEach(btn => {
         btn.addEventListener('click', () => {
           csTempCount = Number(btn.dataset.count);
-          document.querySelectorAll('#csCountList .cs-count-opt').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#csCountList .custom-count-opt').forEach(b => b.classList.toggle('is-selected', b === btn));
         });
       });
       document.getElementById('csCountSaveBtn')?.addEventListener('click', () => {
@@ -12337,7 +12425,7 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=129', { scope: './' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=146', { scope: './' }).then(reg => { if (reg && reg.update) reg.update().catch(() => {}); }).catch(() => {});
       });
     }
   </script>
