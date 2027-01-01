@@ -8,9 +8,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FP2実技" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231cc997'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-size='44' font-weight='700' text-anchor='middle' fill='%23042218'%3EFP2%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json?v=127" />
+  <link rel="icon" type="image/png" href="./icon-192.png?v=127" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=127" />
   <title>FP2級 実技演習アプリ（日本FP協会・資産設計提案業務）全300問</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -71,7 +71,7 @@
     }
     .byotore-primary {
       background: var(--teal) !important;
-      color: #042218 !important;
+      color: #ffffff !important;
       border-color: transparent !important;
       font-weight: 800 !important;
       box-shadow: 0 4px 12px rgba(11, 213, 153, 0.28);
@@ -303,8 +303,8 @@
     }
     .mastery-btn:active { transform: scale(0.94); }
     .mastery-btn svg { width: 28px; height: 28px; flex-shrink: 0; }
-    .mastery-btn .m-title { font-size: 12.5px; font-weight: 800; line-height: 1.15; }
-    .mastery-btn .m-sub { font-size: 10px; font-weight: 600; opacity: 0.78; line-height: 1.1; }
+    .mastery-btn .m-title { font-size: 13px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+    .mastery-btn .m-sub { font-size: 10.5px; font-weight: 600; opacity: 0.78; line-height: 1.1; }
     .mastery-btn[data-level="again"] { color: #f88d80; }
     .mastery-btn[data-level="hard"] { color: #f7d164; }
     .mastery-btn[data-level="good"] { color: #34dfb0; }
@@ -354,7 +354,7 @@
       border-radius: 14px;
       background: #0bd599;
       border: none;
-      color: #042218;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 800;
       display: inline-flex;
@@ -815,9 +815,10 @@
     html.dark .stats-seg-btn {
       color: #94a3b8;
     }
-    .stats-seg-btn.active {
+    .stats-seg-btn.active,
+    html.dark .stats-seg-btn.active {
       background: #0bd599;
-      color: #042218;
+      color: #ffffff;
       box-shadow: 0 4px 12px rgba(11, 213, 153, 0.25);
     }
     .stats-kpi-card {
@@ -908,7 +909,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 14px;
-      background: #b91c1c;
+      background: #059669;
       color: #fff;
       font-weight: 800;
       font-size: 15.5px;
@@ -1111,9 +1112,10 @@
       transition: background 0.15s, color 0.15s;
     }
     html:not(.dark) .cs-seg-btn { color: #475569; }
-    .cs-seg-btn.active {
+    .cs-seg-btn.active,
+    html:not(.dark) .cs-seg-btn.active {
       background: #0bd599;
-      color: #062119;
+      color: #ffffff;
     }
     .cs-info-card {
       background: rgba(11, 213, 153, 0.11);
@@ -1217,7 +1219,7 @@
       border: none;
       border-radius: 14px;
       background: #0bd599;
-      color: #062119;
+      color: #ffffff;
       font-size: 15.5px;
       font-weight: 800;
       font-family: inherit;
@@ -1380,6 +1382,30 @@
       gap: 2px;
       padding: 6px 24px;
     }
+
+    .fp2-brand-word {
+      color: #0f172a;
+      transform: translateY(-1.5px);
+    }
+    html.dark .fp2-brand-word {
+      color: #ffffff;
+    }
+    .fp2-brand-num {
+      color: #7c3aed;
+    }
+    html.dark .fp2-brand-num {
+      color: #a78bfa;
+    }
+    .fp2-brand-badge {
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(109, 40, 217, 0.34);
+      color: #6d28d9;
+    }
+    html.dark .fp2-brand-badge {
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      color: #c4b5fd;
+    }
   </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -1389,8 +1415,10 @@
   <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
     <div class="max-w-2xl mx-auto px-[12px] sm:px-[20px] h-[56px] flex items-center justify-between gap-[8px]">
       <div class="flex items-center shrink-0">
-        <button id="homeBtn" type="button" class="text-left hover:opacity-80 transition whitespace-nowrap">
-          <span class="text-[19px] font-black italic tracking-tight text-slate-900 dark:text-white whitespace-nowrap">FP2級実技</span>
+        <button id="homeBtn" type="button" class="inline-flex items-center gap-[6px] text-left hover:opacity-85 transition whitespace-nowrap" aria-label="FP2 実技 ホーム">
+          <img src="data:image/png;base64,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" alt="" class="h-[21px] w-auto shrink-0 rounded-[2px] block" />
+          <span class="fp2-brand-word text-[21px] font-black italic tracking-[-0.03em] whitespace-nowrap leading-none pr-[2px] inline-block">FP<span class="fp2-brand-num">2</span></span>
+          <span class="fp2-brand-badge text-[10.5px] font-extrabold tracking-[0.12em] px-[7px] py-[3px] rounded-full whitespace-nowrap leading-none">実技</span>
         </button>
       </div>
       <div class="flex items-center gap-[6px] shrink-0">
@@ -1398,15 +1426,13 @@
           <span>残り</span>
           <span id="timerText" class="font-mono">90:00</span>
         </div>
+        <button id="calcToggleBtn" type="button" class="inline-flex items-center gap-[5px] px-[11px] py-[6px] rounded-full text-[11px] font-bold whitespace-nowrap bg-slate-100 dark:bg-[#162133] text-slate-700 dark:text-slate-100 border border-slate-300 dark:border-[#2d3b52] hover:bg-slate-200 dark:hover:bg-[#1e2c42] transition active:scale-[0.98]" title="電卓">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-indigo-500 dark:text-violet-400" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+          <span>電卓</span>
+        </button>
         <button id="openGoalModalBtn" type="button" class="inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full text-[11px] font-bold whitespace-nowrap bg-slate-100 dark:bg-[#162133] text-slate-700 dark:text-slate-100 border border-slate-300 dark:border-[#2d3b52] hover:bg-slate-200 dark:hover:bg-[#1e2c42] transition">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>試験日を更新</span>
-        </button>
-        <button id="calcToggleBtn" type="button" class="px-[8px] py-[6px] rounded-full text-[11px] font-bold whitespace-nowrap border border-slate-300 dark:border-[#2d3b52] bg-slate-100 dark:bg-[#162133] hover:bg-slate-200 dark:hover:bg-[#1e2c42] transition" title="電卓">
-          電卓
-        </button>
-        <button id="themeToggleBtn" type="button" class="px-[8px] py-[6px] rounded-full text-[11px] font-bold whitespace-nowrap border border-slate-300 dark:border-[#2d3b52] bg-slate-100 dark:bg-[#162133] hover:bg-slate-200 dark:hover:bg-[#1e2c42] transition" aria-label="ダークモード切替">
-          🌙
+          <span>試験日</span>
         </button>
       </div>
     </div>
@@ -1417,15 +1443,13 @@
 
     <!-- HOME VIEW -->
     <section id="homeView" class="space-y-[14px] pb-[88px]">
-      <!-- 今日の目標 Card（隙間トレ16px基準・px明示指定） -->
+      <!-- 今日の実績 Card（学科v100基準・px明示指定） -->
       <div class="bg-white dark:bg-[#181f29] border border-slate-200 dark:border-slate-800/90 rounded-[16px] p-[16px] shadow-md">
         <div class="flex items-start justify-between gap-[8px]">
           <div>
             <div class="flex items-center gap-[8px] text-[16px] font-bold text-slate-900 dark:text-slate-100 leading-tight">
-              <svg class="w-[16px] h-[16px] text-[#1cc997] shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4 3a1 1 0 011 1v1.08l13.2 2.64a1 1 0 01.08 1.94L15 11l3.28 1.34a1 1 0 01-.08 1.94L5 16.92V21a1 1 0 11-2 0V4a1 1 0 011-1z"/>
-              </svg>
-              今日の目標
+              <svg class="w-[16px] h-[16px] text-[#1cc997] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+              今日の実績
             </div>
             <div class="flex items-baseline gap-[6px] mt-[12px]">
               <span id="todayAnsweredCount" class="text-[36px] font-black text-slate-900 dark:text-white leading-none tabular-nums">0</span>
@@ -1434,10 +1458,11 @@
           </div>
           <div class="flex flex-col items-stretch gap-[8px] shrink-0">
             <span id="examCountdownPill" class="w-full inline-flex items-center justify-center px-[12px] py-[4px] rounded-full text-[12px] font-bold bg-[#1cc997]/15 text-[#1cc997] border border-[#1cc997]/30 whitespace-nowrap leading-none">
-              まずは1問から！
+              今日の目標数！
             </span>
-            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-[4px] px-[12px] py-[6px] rounded-full text-[12px] font-bold bg-blue-500/15 hover:bg-blue-500/25 text-blue-700 dark:text-blue-300 border border-blue-400/35 whitespace-nowrap leading-none transition active:scale-[0.98]">
-              <span aria-hidden="true">📊</span><span>分析</span>
+            <button id="homeAnalysisBtn" type="button" class="w-full inline-flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-full text-[12px] font-bold tracking-[0.04em] bg-gradient-to-r from-indigo-500/20 via-violet-500/20 to-purple-500/20 hover:from-indigo-500/30 hover:via-violet-500/30 hover:to-purple-500/30 text-indigo-700 dark:text-violet-200 border border-indigo-400/40 dark:border-violet-400/40 shadow-sm whitespace-nowrap leading-none transition active:scale-[0.98]">
+              <svg class="w-[14px] h-[14px] text-indigo-500 dark:text-violet-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <span>分析</span>
             </button>
           </div>
         </div>
@@ -1456,13 +1481,17 @@
 
         <button id="qsOmakaseBtn" type="button" class="w-full text-left bg-white dark:bg-[#181f29] hover:bg-slate-50 dark:hover:bg-[#1e2736] active:scale-[0.99] border border-slate-200 dark:border-slate-800/90 rounded-[16px] p-[14px] flex items-center gap-[14px] transition shadow-sm">
           <div class="w-[44px] h-[44px] rounded-[12px] bg-[#1cc997]/15 border border-[#1cc997]/25 flex items-center justify-center shrink-0">
-            <svg class="w-[20px] h-[20px] text-[#1cc997]" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 12l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/>
+            <svg class="w-[20px] h-[20px] text-[#1cc997]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M5 7h14"></path>
+              <path d="M5 7l-2.5 6a3 3 0 005 0L5 7z"></path>
+              <path d="M19 7l-2.5 6a3 3 0 005 0L19 7z"></path>
+              <path d="M8 21h8"></path>
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-slate-900 dark:text-white">おまかせ出題</div>
-            <div class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-[2px]">学習状況に応じて、新しい問題と復習問題をバランスよく出題します。</div>
+            <div class="text-[15px] font-extrabold text-slate-900 dark:text-white">バランス</div>
+            <div class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-[2px]">未学習・要復習・まだまだ・あと少しをバランスよく組み合わせて出題します。</div>
           </div>
         </button>
 
@@ -1475,8 +1504,8 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-slate-900 dark:text-white">復習優先出題</div>
-            <div class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-[2px]">間違えた問題や、要復習・不安ありの問題を優先して出題します。</div>
+            <div class="text-[15px] font-extrabold text-slate-900 dark:text-white">復習優先</div>
+            <div class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-[2px]">間違えた問題や、要復習・まだまだの問題を優先して出題します。</div>
           </div>
         </button>
 
@@ -1491,8 +1520,8 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="text-[15px] font-extrabold text-slate-900 dark:text-white">ランダム出題</div>
-            <div class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-[2px]">学習状況に関係なく、問題をランダムに出題します。</div>
+            <div class="text-[15px] font-extrabold text-slate-900 dark:text-white">ランダム</div>
+            <div class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug mt-[2px]">学習状況にかかわらず、全300問からランダムに出題します。</div>
           </div>
         </button>
 
@@ -1575,12 +1604,15 @@
 
       <!-- Collapsible Category Analytics (学科アプリv64〜v67準拠：通常時非表示・📊分析から開く) -->
       <section id="categoryAccordion" class="hidden accordion-item bg-white dark:bg-[#131e30] border border-slate-200 dark:border-[#25334a] rounded-2xl shadow-md overflow-hidden" data-open="false">
-        <button id="categoryToggleBtn" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
-          <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            分野別スコア・弱点分析（タップで閉じる）
+        <button id="categoryToggleBtn" type="button" class="w-full px-[16px] py-[12px] flex items-center justify-between gap-[8px] text-left hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
+          <span class="flex items-center gap-[8px] min-w-0">
+            <span class="w-[8px] h-[8px] shrink-0 rounded-full bg-emerald-400"></span>
+            <span class="flex flex-col min-w-0">
+              <span class="text-[15px] font-bold text-slate-800 dark:text-slate-100 leading-snug">分野別スコア・弱点分析</span>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-none mt-[2px]">タップで閉じる</span>
+            </span>
           </span>
-          <svg class="chevron w-4 h-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg class="chevron w-[18px] h-[18px] shrink-0 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </button>
@@ -1655,10 +1687,6 @@
     <section id="statsView" class="hidden space-y-3.5 pb-24">
       <div class="relative flex items-center justify-center min-h-[38px]">
         <h2 class="text-[18px] font-black text-slate-900 dark:text-white tracking-tight">実績確認</h2>
-        <button id="statsShareBtn" type="button" class="absolute right-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-bold bg-slate-200/80 dark:bg-[#19253a] text-slate-700 dark:text-slate-100 border border-slate-300/70 dark:border-[#2a3b55] hover:opacity-90 transition whitespace-nowrap">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-          <span>共有</span>
-        </button>
       </div>
 
       <div class="stats-seg" role="tablist" aria-label="集計期間">
@@ -1693,38 +1721,34 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>解答数</div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="statsKpiAnswers" class="text-[26px] font-black leading-none text-slate-900 dark:text-white">0</span>
-            <span class="text-[12px] font-bold text-slate-500 dark:text-slate-400">問</span>
+          <div class="mt-2 flex items-baseline">
+            <span id="statsKpiAnswers" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">問</small>
           </div>
           <div id="statsKpiAnswersSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">1日平均 0.0問</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習時間</div>
-          <div id="statsKpiTime" class="mt-2 text-[22px] font-black leading-tight text-slate-900 dark:text-white">0<span class="text-[12px] font-bold text-slate-500 dark:text-slate-400 ml-0.5">秒</span></div>
+          <div id="statsKpiTime" class="mt-2 text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">秒</small></div>
           <div id="statsKpiTimeSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">1日平均 0.0分</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>進捗率</div>
-          <div class="mt-2 flex items-baseline gap-0.5">
-            <span id="statsKpiProg" class="text-[26px] font-black leading-none text-slate-900 dark:text-white">+0.0</span>
-            <span class="text-[12px] font-bold text-slate-500 dark:text-slate-400">%</span>
+          <div class="mt-2 flex items-baseline">
+            <span id="statsKpiProg" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">+0.0</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
           </div>
           <div id="statsKpiProgSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">1日平均 0.0%</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>学習日数</div>
-          <div class="mt-2 flex items-baseline gap-1">
-            <span id="statsKpiDays" class="text-[26px] font-black leading-none text-slate-900 dark:text-white">0</span>
-            <span id="statsKpiDaysUnit" class="text-[12px] font-bold text-slate-500 dark:text-slate-400">/ 7日</span>
+          <div class="mt-2 flex items-baseline">
+            <span id="statsKpiDays" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">0</span><small id="statsKpiDaysUnit" style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:3px;">/ 7日</small>
           </div>
           <div id="statsKpiDaysSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">最大連続 0日</div>
         </div>
         <div class="stats-kpi-card">
           <div class="stats-kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0bd599" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>正答率</div>
-          <div class="mt-2 flex items-baseline gap-0.5">
-            <span id="statsKpiAcc" class="text-[26px] font-black leading-none text-slate-900 dark:text-white">--</span>
-            <span class="text-[12px] font-bold text-slate-500 dark:text-slate-400">%</span>
+          <div class="mt-2 flex items-baseline">
+            <span id="statsKpiAcc" class="text-[20.5px] font-black leading-[1.15] tabular-nums text-slate-900 dark:text-white">--</span><small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:1px;">%</small>
           </div>
           <div id="statsKpiAccSub" class="mt-1.5 text-[10.5px] font-bold text-slate-500 dark:text-slate-400">先週比 --</div>
         </div>
@@ -1735,8 +1759,9 @@
         </button>
       </div>
 
-      <button id="statsDetailModalBtn" type="button" class="w-full py-2.5 rounded-2xl text-[13px] font-extrabold bg-emerald-500/12 dark:bg-[#0d2825] text-emerald-700 dark:text-[#0bd599] border border-emerald-500/35 dark:border-[#0bd599]/40 hover:opacity-90 transition">
-        📊 分野別・詳細分析を開く
+      <button id="statsDetailModalBtn" type="button" class="w-full py-2.5 rounded-2xl text-[13px] font-extrabold bg-emerald-500/12 dark:bg-[#0d2825] border border-emerald-500/35 dark:border-[#0bd599]/40 hover:opacity-90 transition inline-flex items-center justify-center" style="gap:6px;color:#34dfb0;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span>詳細分析</span>
       </button>
     </section>
 
@@ -1825,12 +1850,12 @@
             </button>
             <button type="button" class="mastery-btn" data-level="hard">
               <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e5b32a" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#e5b32a"/><circle cx="23.5" cy="14.5" r="1.8" fill="#e5b32a"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#e5b32a" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#e5b32a" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <span class="m-title">不安あり</span>
+              <span class="m-title">まだまだ</span>
               <span class="m-sub">あと2回</span>
             </button>
             <button type="button" class="mastery-btn" data-level="good">
               <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#14b386" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#14b386"/><circle cx="23.5" cy="14.5" r="1.9" fill="#14b386"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#14b386" stroke-width="2.2" stroke-linecap="round"/></svg>
-              <span class="m-title">覚えた</span>
+              <span class="m-title">あと少し</span>
               <span class="m-sub">あと1回</span>
             </button>
             <button type="button" class="mastery-btn" data-level="perfect">
@@ -1926,7 +1951,7 @@
       <!-- Actions (5836.png準拠：一番下に固定) -->
       <div class="fixed left-0 right-0 bottom-0 z-30 border-t border-slate-200 dark:border-[#25334a] bg-white/95 dark:bg-[#0e1729]/95 backdrop-blur-md px-4 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))] shadow-[0_-10px_28px_rgba(0,0,0,0.4)]">
         <div class="max-w-2xl mx-auto flex flex-col items-center gap-2">
-          <button id="sumContinueBtn" type="button" class="w-full py-3.5 rounded-2xl text-[15px] font-extrabold bg-[#0bd599] hover:bg-[#2dd4a4] text-[#042218] transition">
+          <button id="sumContinueBtn" type="button" class="w-full py-3.5 rounded-2xl text-[15px] font-extrabold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">
             このペースで続ける
           </button>
           <button id="sumCloseBtn" type="button" class="w-full py-2 rounded-xl text-[13.5px] font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
@@ -2051,7 +2076,7 @@
         </div>
       </div>
       <div class="flex justify-end" style="padding-top:2px;">
-        <button id="closeStudySettingsBtn" type="button" style="padding:9px 20px;font-size:13.5px;" class="rounded-xl font-extrabold bg-[#0bd599] hover:bg-[#2dd4a4] text-[#042218] transition">
+        <button id="closeStudySettingsBtn" type="button" style="padding:9px 20px;font-size:13.5px;" class="rounded-xl font-extrabold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">
           閉じる
         </button>
       </div>
@@ -2165,7 +2190,7 @@
     <div class="bg-slate-900 rounded-2xl max-w-md w-full p-4 sm:p-5 my-2 shadow-2xl border border-slate-700 space-y-3.5 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h2 class="text-base font-bold text-slate-100">⇄ 履歴の共有・引継ぎ</h2>
+          <h2 class="text-[15.5px] font-bold text-slate-100 whitespace-nowrap tracking-[-0.01em] leading-snug">⇄ 履歴の共有・引継ぎ</h2>
           <p class="text-[11px] text-slate-400 mt-1">
             スマホとPCの間で解答履歴・フラグ・第一回〜第十五回の配分を移せます（外部サーバーへの送信は一切ありません）。
           </p>
@@ -2207,7 +2232,7 @@
       <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
         <div class="text-xs font-semibold text-indigo-300">① 引き継ぎコード（コピーしてLINE・メモ等で送信）</div>
         <div class="flex gap-2">
-          <button id="copySyncCodeBtn" type="button" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] text-[#042218] font-bold text-white transition">
+          <button id="copySyncCodeBtn" type="button" class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold bg-[#0bd599] hover:bg-[#2dd4a4] font-bold text-white transition">
             現在の履歴コードをコピー
           </button>
           <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
@@ -2310,29 +2335,19 @@
     </div>
   </div>
 
-  <div id="analyticsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto scroll-thin p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-slate-100">📊 学習分析レポート</h2>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">合格目安（60%）との差・苦手分野・形式別正答率</p>
-        </div>
-        <button id="closeAnalyticsBtn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-lg font-bold px-2" aria-label="分析を閉じる">×</button>
+  <div id="analyticsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-[#0f172a] text-slate-100 rounded-[20px] max-w-[440px] w-full max-h-[88vh] overflow-y-auto scroll-thin p-[16px] shadow-2xl border border-slate-700/80">
+      <div class="flex items-center justify-between" style="margin-bottom:14px;">
+        <h2 class="inline-flex items-center font-extrabold text-slate-100 m-0" style="gap:7px;font-size:17px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34dfb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="#34dfb0" stroke="none"/></svg>
+          <span>学習分析</span>
+        </h2>
+        <button id="closeAnalyticsBtn" type="button" class="inline-flex items-center justify-center rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition" style="width:34px;height:34px;font-size:18px;line-height:1;" aria-label="閉じる">×</button>
       </div>
-      <div id="analyticsSummary" class="grid grid-cols-3 gap-2"></div>
-      <div id="analyticsModalRadarBox" class="rounded-2xl bg-slate-50 dark:bg-[#111a2c] border border-slate-200 dark:border-[#25334a] p-3 space-y-2.5"></div>
-      <div class="space-y-2">
-        <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300">分野別 正答率（タップで苦手分野を演習）</h3>
-        <div id="analyticsCats" class="space-y-2"></div>
-      </div>
-      <div class="space-y-2">
-        <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300">出題形式別 正答率</h3>
-        <div id="analyticsTypes" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-      </div>
-      <div class="space-y-2">
-        <h3 class="text-xs font-bold text-slate-700 dark:text-slate-300">第一回〜第十五回 スコア</h3>
-        <div id="analyticsRounds" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
-      </div>
+      <div id="anKpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;"></div>
+      <div id="anSummaryBar" style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.6);border:1px solid rgba(51,65,85,0.6);margin-bottom:10px;"></div>
+      <div id="anRadarWrap" style="text-align:center;margin-bottom:10px;"></div>
+      <div id="anCatList" style="display:flex;flex-direction:column;gap:6px;"></div>
     </div>
   </div>
 
@@ -2346,7 +2361,7 @@
   <div id="goalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
     <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
-        <h2 id="goalModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">試験日・今日の目標設定</h2>
+        <h2 id="goalModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">📅 試験日を設定</h2>
         <button id="closeGoalModalBtn" type="button" class="text-slate-400 hover:text-slate-200 text-lg px-1" aria-label="閉じる">✕</button>
       </div>
       <div class="space-y-3">
@@ -2361,7 +2376,7 @@
       </div>
       <div class="flex items-center justify-end gap-2 pt-1">
         <button id="cancelGoalModalBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">キャンセル</button>
-        <button id="saveGoalModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0bd599] text-[#042218]">保存する</button>
+        <button id="saveGoalModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#0bd599] text-white">保存する</button>
       </div>
     </div>
   </div>
@@ -2375,7 +2390,7 @@
         <button id="zoomOutBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">－</button>
         <span id="zoomLevelText" class="text-[11px] font-mono text-slate-300 min-w-[3.1rem] text-center">120%</span>
         <button id="zoomInBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">＋</button>
-        <button id="closeZoomModalBtn" type="button" class="ml-1 px-3 py-1 rounded-lg text-xs font-bold bg-[#0bd599] hover:bg-[#2dd4a4] text-[#042218] transition">✕ 閉じる</button>
+        <button id="closeZoomModalBtn" type="button" class="ml-1 px-3 py-1 rounded-lg text-xs font-bold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition">✕ 閉じる</button>
       </div>
     </div>
     <div id="exhibitZoomStage" class="flex-1 overflow-auto scroll-thin mt-3 rounded-2xl bg-white dark:bg-[#151e31] border border-slate-300 dark:border-slate-700 p-3 sm:p-5">
@@ -6802,7 +6817,6 @@
 
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.dark);
-      document.getElementById('themeToggleBtn').textContent = state.dark ? '☀️' : '🌙';
     }
 
     let _toastTimer = null;
@@ -6893,7 +6907,7 @@
     }
 
     
-    const MASTERY_LABELS = { again: '要復習', hard: '不安あり', good: '覚えた', perfect: '完璧' };
+    const MASTERY_LABELS = { again: '要復習', hard: 'まだまだ', good: 'あと少し', perfect: '完璧' };
     const MASTERY_SUBS = { again: 'あと3回', hard: 'あと2回', good: 'あと1回', perfect: '復習不要' };
     const MASTERY_PILL_CLS = {
       again: 'text-[10px] font-semibold px-2 py-0.5 rounded-full border border-rose-400/50 bg-rose-500/10 text-rose-600 dark:border-rose-500/40 dark:bg-rose-950/60 dark:text-rose-300',
@@ -6911,25 +6925,25 @@
           color: '#e56b5d',
           bg: 'rgba(242, 124, 110, 0.18)',
           label: '要復習',
-          svg: '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#e56b5d" stroke-width="2.4"/><path d="M11 12.5l4 4m0-4l-4 4M21 12.5l4 4m0-4l-4 4" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 25c1.5-2.2 3.4-3.2 5.5-3.2s4 1 5.5 3.2" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/></svg>'
+          svg: '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#e56b5d" stroke-width="2.4"/><path d="M11 12.5l4 4m0-4l-4 4M21 12.5l4 4m0-4l-4 4" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 25c1.5-2.2 3.4-3.2 5.5-3.2s4 1 5.5 3.2" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/></svg>'
         },
         hard: {
           color: '#e5b32a',
           bg: 'rgba(242, 196, 73, 0.16)',
-          label: '不安あり',
-          svg: '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#e5b32a" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#e5b32a"/><circle cx="23.5" cy="14.5" r="1.8" fill="#e5b32a"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#e5b32a" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#e5b32a" stroke-width="2.2" stroke-linecap="round"/></svg>'
+          label: 'まだまだ',
+          svg: '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#e5b32a" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#e5b32a"/><circle cx="23.5" cy="14.5" r="1.8" fill="#e5b32a"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#e5b32a" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#e5b32a" stroke-width="2.2" stroke-linecap="round"/></svg>'
         },
         good: {
           color: '#14b386',
           bg: 'rgba(28, 201, 151, 0.18)',
-          label: '覚えた',
-          svg: '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#14b386" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#14b386"/><circle cx="23.5" cy="14.5" r="1.9" fill="#14b386"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#14b386" stroke-width="2.2" stroke-linecap="round"/></svg>'
+          label: 'あと少し',
+          svg: '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#14b386" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#14b386"/><circle cx="23.5" cy="14.5" r="1.9" fill="#14b386"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#14b386" stroke-width="2.2" stroke-linecap="round"/></svg>'
         },
         perfect: {
           color: '#4a8fd9',
           bg: 'rgba(96, 165, 250, 0.18)',
           label: '完璧',
-          svg: '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#4a8fd9" stroke-width="2.4"/><path d="M10.5 15c1-1.6 2.7-1.6 3.8 0M21.7 15c1-1.6 2.7-1.6 3.8 0" stroke="#4a8fd9" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 20.5c1.2 4 3.6 5.8 6.5 5.8s5.3-1.8 6.5-5.8H11.5z" stroke="#4a8fd9" stroke-width="2.1" stroke-linejoin="round"/></svg>'
+          svg: '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#4a8fd9" stroke-width="2.4"/><path d="M10.5 15c1-1.6 2.7-1.6 3.8 0M21.7 15c1-1.6 2.7-1.6 3.8 0" stroke="#4a8fd9" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 20.5c1.2 4 3.6 5.8 6.5 5.8s5.3-1.8 6.5-5.8H11.5z" stroke="#4a8fd9" stroke-width="2.1" stroke-linejoin="round"/></svg>'
         }
       }[lv];
       if (!cfg) {
@@ -7117,7 +7131,7 @@
           const diffDays = Math.ceil((targetDate - today) / 86400000);
           cdEl.textContent = diffDays > 0 ? `あと${diffDays}日（残${Math.max(0, target - todayDone)}問）` : (diffDays === 0 ? '今日が試験日！' : `試験日から${Math.abs(diffDays)}日`);
         } else {
-          cdEl.textContent = todayDone > 0 ? `あと${Math.max(0, target - todayDone)}問` : 'まずは1問から！';
+          cdEl.textContent = todayDone > 0 ? `あと${Math.max(0, target - todayDone)}問` : '今日の目標数！';
         }
       }
 
@@ -7132,8 +7146,8 @@
         const total = QUESTIONS.length || 1;
         const rows = [
           { key: 'perfect', label: '完璧✨', color: '#4f8ef7', barCls: 'bg-[#4f8ef7]', txtCls: 'text-[#4f8ef7]' },
-          { key: 'good', label: '覚えた', color: '#2ecc71', barCls: 'bg-[#2ecc71]', txtCls: 'text-[#2ecc71]' },
-          { key: 'hard', label: '不安あり', color: '#f1c40f', barCls: 'bg-[#f1c40f]', txtCls: 'text-[#f1c40f]' },
+          { key: 'good', label: 'あと少し', color: '#2ecc71', barCls: 'bg-[#2ecc71]', txtCls: 'text-[#2ecc71]' },
+          { key: 'hard', label: 'まだまだ', color: '#f1c40f', barCls: 'bg-[#f1c40f]', txtCls: 'text-[#f1c40f]' },
           { key: 'again', label: '要復習', color: '#e74c3c', barCls: 'bg-[#e74c3c]', txtCls: 'text-[#e74c3c]' },
           { key: 'none', label: '未学習', color: '#94a3b8', barCls: 'bg-slate-500', txtCls: 'text-slate-600 dark:text-slate-300' }
         ];
@@ -9270,7 +9284,7 @@
           const isAnsOpt = origIdx === q.answer;
           const isPicked = origIdx === selected;
           const badgeCls = isAnsOpt
-            ? 'bg-[#0bd599] text-[#042218]'
+            ? 'bg-[#0bd599] text-white'
             : isPicked
             ? 'bg-[#fb7185] text-[#2a0c0a]'
             : 'bg-slate-600/90 text-white';
@@ -9493,7 +9507,7 @@
           note.textContent = 'カンマ不要・マイナスは「-」で入力';
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'px-5 py-2 rounded-xl text-[14px] font-extrabold bg-[#0bd599] hover:bg-[#2dd4a4] text-[#042218] transition shrink-0';
+          btn.className = 'px-5 py-2 rounded-xl text-[14px] font-extrabold bg-[#0bd599] hover:bg-[#2dd4a4] text-white transition shrink-0';
           btn.textContent = '解答する';
           btn.addEventListener('click', submitNumeric);
           submitRow.appendChild(note);
@@ -10122,8 +10136,6 @@
       const html = buildSixAxisRadarHtml();
       const box = document.getElementById('radarAnalyticsBox');
       if (box) box.innerHTML = html;
-      const mBox = document.getElementById('analyticsModalRadarBox');
-      if (mBox) mBox.innerHTML = html;
     }
 
     document.getElementById('homeAnalysisBtn')?.addEventListener('click', () => {
@@ -10155,11 +10167,6 @@
     });
     document.getElementById('homeBtn').addEventListener('click', renderHome);
     document.getElementById('backHomeFromResBtn').addEventListener('click', renderHome);
-    document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      state.dark = !state.dark;
-      saveState();
-      applyTheme();
-    });
     document.getElementById('reshuffleRoundsBtn').addEventListener('click', () => {
       currentRounds = buildBalancedRounds();
       saveRounds(currentRounds);
@@ -10674,95 +10681,116 @@
       showShareStatus('Google ドライブ連携を解除しました（端末内の履歴は残っています）。', false);
     });
 
-        function openAnalyticsModal() {
+    function openAnalyticsModal() {
       const answeredIds = Object.keys(state.answers).map(Number);
+      const totalAns = answeredIds.length;
       const correctCount = answeredIds.filter(id => {
         const q = QUESTIONS.find(x => x.id === id);
         return q && state.answers[id] === q.answer;
       }).length;
-      const acc = answeredIds.length ? Math.round((correctCount / answeredIds.length) * 100) : 0;
-      const diff = acc - 60;
-      const diffText = answeredIds.length === 0 ? '未解答' : (diff >= 0 ? `合格圏 +${diff}%` : `あと ${-diff}%`);
-      const diffCls = answeredIds.length === 0 ? 'text-slate-400' : (diff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+      const accPct = totalAns ? (correctCount / totalAns) * 100 : 0;
+      const accInt = Math.round(accPct);
 
-      const cfQs = QUESTIONS.filter(q => q.type.includes('キャッシュフロー'));
-      const cfAns = cfQs.filter(q => state.answers[q.id] !== undefined);
-      const cfCor = cfAns.filter(q => state.answers[q.id] === q.answer);
-      const cfRate = cfAns.length ? `${Math.round((cfCor.length / cfAns.length) * 100)}%` : '-';
+      // Today answers & consecutive streak from study logs
+      let todayAns = 0;
+      let streak = 0;
+      try {
+        const logs = typeof loadStudyLogs === 'function' ? loadStudyLogs() : {};
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const tk = typeof dateKey === 'function' ? dateKey(today) : '';
+        if (tk && logs[tk]) todayAns = logs[tk].answers || 0;
+        const d = new Date(today);
+        for (let i = 0; i < 365; i++) {
+          const k = typeof dateKey === 'function' ? dateKey(d) : '';
+          if (k && logs[k] && (logs[k].answers || 0) > 0) {
+            streak++;
+            d.setDate(d.getDate() - 1);
+          } else if (i === 0) {
+            d.setDate(d.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+      } catch (e) {}
 
-      document.getElementById('analyticsSummary').innerHTML = `
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-2.5 text-center">
-          <div class="text-[10px] text-slate-500 dark:text-slate-400">正答率</div>
-          <div class="text-lg font-bold text-slate-900 dark:text-slate-100">${acc}%</div>
-          <div class="text-[10px] font-semibold ${diffCls}">${diffText}</div>
-        </div>
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-2.5 text-center">
-          <div class="text-[10px] text-slate-500 dark:text-slate-400">解答進捗</div>
-          <div class="text-lg font-bold text-emerald-600 dark:text-[#0bd599]">${answeredIds.length}</div>
-          <div class="text-[10px] text-slate-400">/ ${QUESTIONS.length}問</div>
-        </div>
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-2.5 text-center">
-          <div class="text-[10px] text-slate-500 dark:text-slate-400">CF表（10問）</div>
-          <div class="text-lg font-bold text-amber-600 dark:text-amber-300">${cfRate}</div>
-          <div class="text-[10px] text-slate-400">${cfCor.length}/${cfAns.length}問</div>
-        </div>
-      `;
+      // 1. Top 4 KPI cards
+      const kpiEl = document.getElementById('anKpis');
+      if (kpiEl) {
+        const cardStyle = 'background:rgba(30,41,59,0.72);border:1px solid rgba(51,65,85,0.7);border-radius:12px;padding:10px 4px;text-align:center;';
+        const vStyle = 'font-size:17.3px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;';
+        const uStyle = 'font-size:11.5px;font-weight:700;';
+        const kStyle = 'font-size:9.9px;font-weight:700;color:#94a3b8;margin-top:2px;';
+        kpiEl.innerHTML = [
+          { v: `${totalAns}`, u: '問', k: '累計解答', c: '#f8fafc' },
+          { v: `${accInt}`, u: '%', k: '正答率', c: '#0bd599' },
+          { v: `${todayAns}`, u: '問', k: '今日の解答', c: '#60a5fa' },
+          { v: `${streak}`, u: '日', k: '連続学習', c: '#f7d164' }
+        ].map(item => `<div style="${cardStyle}"><div style="${vStyle}color:${item.c};">${item.v}<small style="${uStyle}">${item.u}</small></div><div style="${kStyle}">${item.k}</div></div>`).join('');
+      }
 
-      const catsWrap = document.getElementById('analyticsCats');
-      catsWrap.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const qs = QUESTIONS.filter(q => q.cat === cat);
+      // 2. Summary bar
+      const sumBar = document.getElementById('anSummaryBar');
+      const isPass = totalAns > 0 && accPct >= 60;
+      const strokeCol = isPass ? '#0bd599' : '#f43f5e';
+      const fillCol = isPass ? 'rgba(11,213,153,0.22)' : 'rgba(244,63,94,0.22)';
+      if (sumBar) {
+        const pctColor = totalAns === 0 ? '#94a3b8' : (isPass ? '#0bd599' : '#fb7185');
+        sumBar.innerHTML = `<span style="font-size:13.4px;font-weight:700;color:#e2e8f0;">総合: ${totalAns}問中 ${correctCount}問正解</span><span style="font-size:16.8px;font-weight:800;font-variant-numeric:tabular-nums;color:${pctColor};">${accPct.toFixed(1)}%</span>`;
+      }
+
+      // 3. 6-axis Radar SVG (ライフ/リスク/金融/タックス/不動産/相続)
+      const axes = [
+        { label: 'ライフ', cats: ['ライフプランニング', 'FP関連法規'] },
+        { label: 'リスク', cats: ['リスク管理'] },
+        { label: '金融', cats: ['金融資産運用'] },
+        { label: 'タックス', cats: ['タックスプランニング'] },
+        { label: '不動産', cats: ['不動産'] },
+        { label: '相続', cats: ['相続・事業承継'] }
+      ];
+      const stats = axes.map(ax => {
+        const qs = QUESTIONS.filter(q => ax.cats.includes(q.cat));
         const ans = qs.filter(q => state.answers[q.id] !== undefined);
         const cor = ans.filter(q => state.answers[q.id] === q.answer);
-        const rate = ans.length ? Math.round((cor.length / ans.length) * 100) : null;
-        const barColor = rate === null ? 'bg-slate-400' : (rate >= 60 ? 'bg-emerald-500' : 'bg-rose-500');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'w-full text-left rounded-xl p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition space-y-1';
-        btn.innerHTML = `
-          <div class="flex justify-between text-xs">
-            <span class="font-semibold">${cat}</span>
-            <span class="text-slate-500 dark:text-slate-400">${cor.length}/${ans.length}解答（全${qs.length}問） <strong class="text-slate-800 dark:text-slate-200">${rate === null ? '-' : rate + '%'}</strong></span>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-            <div class="h-full ${barColor} rounded-full" style="width:${rate === null ? 0 : rate}%"></div>
-          </div>
-        `;
-        btn.addEventListener('click', () => {
-          document.getElementById('analyticsModal').classList.add('hidden');
-          startSession('practice', qs);
-        });
-        catsWrap.appendChild(btn);
+        const rate = ans.length ? (cor.length / ans.length) * 100 : null;
+        return { label: ax.label, answered: ans.length, correct: cor.length, rate };
       });
 
-      const types = [...new Set(QUESTIONS.map(q => q.type))];
-      const typesWrap = document.getElementById('analyticsTypes');
-      typesWrap.innerHTML = '';
-      types.forEach(tp => {
-        const qs = QUESTIONS.filter(q => q.type === tp);
-        const ans = qs.filter(q => state.answers[q.id] !== undefined);
-        const cor = ans.filter(q => state.answers[q.id] === q.answer);
-        const rate = ans.length ? `${Math.round((cor.length / ans.length) * 100)}%` : '-';
-        const el = document.createElement('div');
-        el.className = 'rounded-lg px-2.5 py-2 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs';
-        el.innerHTML = `<span class="truncate pr-2">${tp}</span><span class="font-semibold shrink-0">${cor.length}/${ans.length} <span class="text-slate-400">(${rate})</span></span>`;
-        typesWrap.appendChild(el);
-      });
+      const radarEl = document.getElementById('anRadarWrap');
+      if (radarEl) {
+        const cx = 160, cy = 140, maxR = 86;
+        const pt = (i, frac) => {
+          const ang = -Math.PI / 2 + (Math.PI * 2 * i) / 6;
+          return [cx + Math.cos(ang) * maxR * frac, cy + Math.sin(ang) * maxR * frac];
+        };
+        const rings = [0.2, 0.4, 0.6, 0.8, 1].map(f => {
+          const pts = Array.from({ length: 6 }, (_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ');
+          return `<polygon points="${pts}" fill="none" stroke="${f === 0.6 ? 'rgba(11,213,153,0.45)' : 'rgba(148,163,184,0.22)'}" stroke-width="${f === 0.6 ? '1.3' : '1'}" ${f === 0.6 ? 'stroke-dasharray="3 3"' : ''}/>`;
+        }).join('');
+        const spokes = Array.from({ length: 6 }, (_, i) => {
+          const [x, y] = pt(i, 1);
+          return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>`;
+        }).join('');
+        const ringLbls = [20, 40, 60, 80, 100].map(p => `<text x="${cx + 4}" y="${(cy - maxR * (p / 100) + 3).toFixed(1)}" fill="rgba(148,163,184,0.65)" font-size="8.5" font-weight="600">${p}%</text>`).join('');
+        const dataPts = stats.map((s, i) => pt(i, s.rate === null ? 0 : s.rate / 100));
+        const poly = dataPts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        const dots = dataPts.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${strokeCol}"/>`).join('');
+        const lbls = stats.map((s, i) => {
+          const [x, y] = pt(i, 1.24);
+          return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">${s.label}</text>`;
+        }).join('');
+        radarEl.innerHTML = `<svg viewBox="0 0 320 270" style="width:100%;max-width:320px;margin:0 auto;display:block;" role="img" aria-label="6分野レーダーチャート">${rings}${spokes}${ringLbls}<polygon points="${poly}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2"/>${dots}${lbls}</svg>`;
+      }
 
-      const rWrap = document.getElementById('analyticsRounds');
-      rWrap.innerHTML = '';
-      currentRounds.forEach((idList, idx) => {
-        const qs = idList.map(id => QUESTIONS.find(x => x.id === id)).filter(Boolean);
-        const ans = qs.filter(q => state.answers[q.id] !== undefined);
-        const cor = ans.filter(q => state.answers[q.id] === q.answer);
-        const rate = ans.length ? `${Math.round((cor.length / ans.length) * 100)}%` : '-';
-        const el = document.createElement('div');
-        el.className = 'rounded-lg px-2 py-1.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center text-[11px]';
-        el.innerHTML = `<div class="font-bold">${ROUND_NAMES[idx]}</div><div class="text-slate-500 dark:text-slate-400">${cor.length}/${ans.length} (${rate})</div>`;
-        rWrap.appendChild(el);
-      });
+      // 4. 6-axis list directly below radar
+      const listEl = document.getElementById('anCatList');
+      if (listEl) {
+        listEl.innerHTML = stats.map(s => {
+          const rTxt = s.rate === null ? '-' : `${s.rate.toFixed(1)}%`;
+          const rCol = s.rate === null ? '#64748b' : (s.rate >= 60 ? '#0bd599' : '#fb7185');
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;background:rgba(30,41,59,0.55);border:1px solid rgba(51,65,85,0.65);"><span style="font-size:13px;font-weight:700;color:#e2e8f0;">${s.label}</span><span style="display:inline-flex;align-items:baseline;gap:8px;"><span style="font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums;">${s.answered}問中 ${s.correct}問正解</span><span style="font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;min-width:44px;text-align:right;color:${rCol};">${rTxt}</span></span></div>`;
+        }).join('');
+      }
 
-      if (typeof renderSixAxisRadar === 'function') renderSixAxisRadar();
       document.getElementById('analyticsModal').classList.remove('hidden');
     }
 
@@ -10838,8 +10866,8 @@
       const totalQ = Math.max(1, QUESTIONS.length);
       const rowsMeta = [
         { key: 'perfect', label: '完璧✨', color: '#60a5fa' },
-        { key: 'good', label: '覚えた', color: '#0bd599' },
-        { key: 'hard', label: '不安あり', color: '#f5c946' },
+        { key: 'good', label: 'あと少し', color: '#0bd599' },
+        { key: 'hard', label: 'まだまだ', color: '#f5c946' },
         { key: 'again', label: '要復習', color: '#fb7185' },
         { key: 'none', label: '未学習', color: '#64748b' }
       ];
@@ -10967,7 +10995,7 @@
           delete state.mastery[q.id];
         } else {
           state.mastery[q.id] = lv;
-          const labels = { again: '要復習', hard: '不安あり', good: '覚えた', perfect: '完璧' };
+          const labels = { again: '要復習', hard: 'まだまだ', good: 'あと少し', perfect: '完璧' };
           showToast(`「${labels[lv]}」に記録しました`);
         }
         saveState();
@@ -11316,7 +11344,7 @@
         const rest = shuffleBalancedByCategory(base.filter(q => state.answers[q.id] !== undefined && state.mastery[q.id] !== 'perfect'));
         const pool = [...unans, ...rest];
         const lim = (typeof window.getCustomStudyCount === 'function') ? window.getCustomStudyCount() : 20;
-        startSession('practice', (pool.length ? pool : shuffleBalancedByCategory(QUESTIONS)).slice(0, lim), { fresh: true, title: 'おまかせ出題', source: 'omakase' });
+        startSession('practice', (pool.length ? pool : shuffleBalancedByCategory(QUESTIONS)).slice(0, lim), { fresh: true, title: 'バランス', source: 'omakase' });
       });
 
       const qsReview = document.getElementById('qsReviewBtn');
@@ -11337,14 +11365,14 @@
         const pool = buckets.flatMap(b => shuffleBalancedByCategory(b));
         if (!pool.length) { showToast('復習対象の問題はまだありません'); return; }
         const lim = (typeof window.getCustomStudyCount === 'function') ? window.getCustomStudyCount() : 20;
-        startSession('practice', pool.slice(0, lim), { fresh: true, title: '復習優先出題', source: 'review' });
+        startSession('practice', pool.slice(0, lim), { fresh: true, title: '復習優先', source: 'review' });
       });
 
       const qsRandom = document.getElementById('qsRandomBtn');
       if (qsRandom) qsRandom.addEventListener('click', () => {
         const base = studyPrefs.skipPerfect ? QUESTIONS.filter(q => state.mastery[q.id] !== 'perfect') : QUESTIONS;
         const lim = (typeof window.getCustomStudyCount === 'function') ? window.getCustomStudyCount() : 20;
-        startSession('practice', shuffleBalancedByCategory(base.length ? base : QUESTIONS).slice(0, lim), { fresh: true, title: 'ランダム出題', source: 'random' });
+        startSession('practice', shuffleBalancedByCategory(base.length ? base : QUESTIONS).slice(0, lim), { fresh: true, title: 'ランダム', source: 'random' });
       });
 
       const qsBookmark = document.getElementById('qsBookmarkBtn');
@@ -11581,17 +11609,18 @@
 
       function renderDurationHtml(sec) {
         sec = Math.max(0, Math.round(sec));
+        const u = 'font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;margin-right:2px;';
         if (sec >= 3600) {
           const h = Math.floor(sec / 3600);
           const m = Math.floor((sec % 3600) / 60);
-          return `${h}<span class="text-[12px] font-bold text-slate-500 dark:text-slate-400 mx-0.5">時間</span>${m}<span class="text-[12px] font-bold text-slate-500 dark:text-slate-400 ml-0.5">分</span>`;
+          return `${h}<small style="${u}">時間</small>${m}<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">分</small>`;
         }
         if (sec >= 60) {
           const m = Math.floor(sec / 60);
           const r = sec % 60;
-          return `${m}<span class="text-[12px] font-bold text-slate-500 dark:text-slate-400 mx-0.5">分</span>${r}<span class="text-[12px] font-bold text-slate-500 dark:text-slate-400 ml-0.5">秒</span>`;
+          return `${m}<small style="${u}">分</small>${r}<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">秒</small>`;
         }
-        return `${sec}<span class="text-[12px] font-bold text-slate-500 dark:text-slate-400 ml-0.5">秒</span>`;
+        return `${sec}<small style="font-size:12.5px;font-weight:700;color:#94a3b8;margin-left:2px;">秒</small>`;
       }
 
       window.renderStatsView = function () {
@@ -11748,7 +11777,6 @@
       document.getElementById('statsTabAll')?.addEventListener('click', () => { statsMode = 'all'; statsOffset = 0; window.renderStatsView(); });
       document.getElementById('statsPrevBtn')?.addEventListener('click', () => { if (statsMode !== 'all') { statsOffset--; window.renderStatsView(); } });
       document.getElementById('statsNextBtn')?.addEventListener('click', () => { if (statsMode !== 'all' && statsOffset < 0) { statsOffset++; window.renderStatsView(); } });
-      document.getElementById('statsShareBtn')?.addEventListener('click', () => document.getElementById('shareHistoryBtn')?.click());
       document.getElementById('statsDetailModalBtn')?.addEventListener('click', () => { if (typeof openAnalyticsModal === 'function') openAnalyticsModal(); });
 
       // ===== STUDY TREND MODAL (隙間トレ v41〜v44準拠) =====
@@ -11971,8 +11999,8 @@
       const CS_TAG_META = {
         none:    { label: '未学習',  color: '#94a3b8', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#94a3b8" stroke-width="2.2"/><circle cx="12.5" cy="15" r="1.6" fill="#94a3b8"/><circle cx="23.5" cy="15" r="1.6" fill="#94a3b8"/><line x1="13" y1="23" x2="23" y2="23" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/></svg>' },
         again:   { label: '要復習',  color: '#f88d80', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e56b5d" stroke-width="2.4"/><path d="M11 12.5l4 4m0-4l-4 4M21 12.5l4 4m0-4l-4 4" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 25c1.5-2.2 3.4-3.2 5.5-3.2s4 1 5.5 3.2" stroke="#e56b5d" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        hard:    { label: '不安あり', color: '#f7d164', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e5b32a" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#e5b32a"/><circle cx="23.5" cy="14.5" r="1.8" fill="#e5b32a"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#e5b32a" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#e5b32a" stroke-width="2.2" stroke-linecap="round"/></svg>' },
-        good:    { label: '覚えた',  color: '#34dfb0', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#14b386" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#14b386"/><circle cx="23.5" cy="14.5" r="1.9" fill="#14b386"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#14b386" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        hard:    { label: 'まだまだ', color: '#f7d164', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#e5b32a" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.8" fill="#e5b32a"/><circle cx="23.5" cy="14.5" r="1.8" fill="#e5b32a"/><path d="M10.5 11.2c1.2-1 2.7-1.2 4-.6M21.5 10.6c1.3-.6 2.8-.4 4 .6" stroke="#e5b32a" stroke-width="2" stroke-linecap="round"/><path d="M12.5 24.5c1.5-2 3.4-2.8 5.5-2.8s4 .8 5.5 2.8" stroke="#e5b32a" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+        good:    { label: 'あと少し',  color: '#34dfb0', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#14b386" stroke-width="2.4"/><circle cx="12.5" cy="14.5" r="1.9" fill="#14b386"/><circle cx="23.5" cy="14.5" r="1.9" fill="#14b386"/><path d="M12 21.5c1.5 2.6 3.7 3.8 6 3.8s4.5-1.2 6-3.8" stroke="#14b386" stroke-width="2.2" stroke-linecap="round"/></svg>' },
         perfect: { label: '完璧',    color: '#7cb7fc', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" stroke="#4a8fd9" stroke-width="2.4"/><path d="M10.5 15c1-1.6 2.7-1.6 3.8 0M21.7 15c1-1.6 2.7-1.6 3.8 0" stroke="#4a8fd9" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 20.5c1.2 4 3.6 5.8 6.5 5.8s5.3-1.8 6.5-5.8H11.5z" stroke="#4a8fd9" stroke-width="2.1" stroke-linejoin="round"/></svg>' }
       };
       const CS_MODE_INFO = {
@@ -12128,7 +12156,7 @@
           }
           ordered = shuffleBalancedByCategory(bmPool);
         } else if (prefs.mode === 'review') {
-          title = '復習優先出題';
+          title = '復習優先';
           source = 'review';
           const prio = pool.filter(q => ['again', 'hard'].includes(getCsTag(q.id)) || (state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer));
           const rest = pool.filter(q => !prio.includes(q));
@@ -12287,7 +12315,9 @@
         if (!document.getElementById('quizView').classList.contains('hidden')) renderQuestion();
       });
       tgThm?.addEventListener('click', () => {
-        document.getElementById('themeToggleBtn')?.click();
+        state.dark = !state.dark;
+        saveState();
+        applyTheme();
         syncPrefToggles();
       });
       document.getElementById('studyModalCalcBtn')?.addEventListener('click', () => {
@@ -12326,7 +12356,7 @@
   <script>
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=127', { scope: './' }).catch(() => {});
       });
     }
   </script>
