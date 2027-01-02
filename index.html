@@ -135,6 +135,20 @@
     .kw-search-link:hover, .kw-search-link:active {
       background: rgba(16, 185, 129, 0.16);
     }
+    #explanationBox .kw-search-link {
+      color: #0d9488;
+      border-bottom-color: rgba(28, 201, 151, 0.75);
+    }
+    html.dark #explanationBox .kw-search-link {
+      color: #5eead4;
+      border-bottom-color: rgba(28, 201, 151, 0.75);
+    }
+    #explanationBox .kw-search-link::after {
+      background-color: #0d9488;
+    }
+    html.dark #explanationBox .kw-search-link::after {
+      background-color: #5eead4;
+    }
     .data-table th, .data-table td { padding: 0.45rem 0.65rem; border: 1px solid rgba(148, 163, 184, 0.35); }
     .data-table th { background-color: rgba(148, 163, 184, 0.14); font-weight: 600; text-align: left; }
     .dark .data-table th { background-color: rgba(51, 65, 85, 0.6); }
@@ -9350,10 +9364,9 @@
     }
 
     function highlightDotcomText(raw) {
-      // Escape HTML, convert **term** and key numbers/units to FP2級ドットコム red bold emphasis
+      // Match FP2 学科: keep numbers/units plain body text without red emphasis
       let html = escapeNoteHtml(raw);
-      html = html.replace(/\*\*([^*]+)\*\*/g, '<span class="exp-red">$1</span>');
-      html = html.replace(/(\d[\d,.]*(?:万円|億円|千円|円|㎡|％|%|年間|年|カ月|か月|ヶ月|日|歳|倍|分の\d+|\/\d+))/g, '<span class="exp-red">$1</span>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       return html;
     }
 
@@ -9479,8 +9492,8 @@
           const isOk = v.includes('適切') && !v.includes('不適切');
           const vLabel = isOk ? '○適切。' : '✕不適切。';
           const vHtml = isOk
-            ? `<span class="text-[#0bd599] font-extrabold">${vLabel}</span>`
-            : `<span class="text-[#fb7185] font-extrabold">${vLabel}</span>`;
+            ? `<span class="font-bold text-teal-600 dark:text-[#5eead4]">${vLabel}</span>`
+            : `<span class="font-bold text-rose-600 dark:text-rose-300">${vLabel}</span>`;
           const bodyHtml = exItem.body ? highlightDotcomText(exItem.body) : '';
           return `
             <div class="exp-item-sep">
@@ -9500,16 +9513,20 @@
           const isAnsOpt = origIdx === q.answer;
           const isPicked = origIdx === selected;
           const badgeCls = isAnsOpt
-            ? 'bg-[#0bd599] text-white'
+            ? 'bg-[#1cc997] text-white'
             : isPicked
-            ? 'bg-[#fb7185] text-[#2a0c0a]'
-            : 'bg-slate-600/90 text-white';
+            ? 'bg-rose-600 text-white'
+            : 'bg-slate-600 text-slate-100';
           const choiceText = String(q.choices[origIdx] || '');
           const isItemAppropriate = isNegativeStem ? !isAnsOpt : isAnsOpt;
-          const verdictWord = isItemAppropriate ? '適切' : '不適切';
           const verdictHtml = isItemAppropriate
-            ? `<span class="font-extrabold text-emerald-600 dark:text-[#0bd599]">${verdictWord}。</span>`
-            : `<span class="font-extrabold text-rose-600 dark:text-[#fb7185]">${verdictWord}。</span>`;
+            ? `<span class="font-bold text-teal-600 dark:text-[#5eead4]">適切。</span>`
+            : isAnsOpt
+            ? `<span class="font-bold text-amber-600 dark:text-amber-300">不適切（正解）。</span>`
+            : `<span class="font-bold text-rose-600 dark:text-rose-300">不適切。</span>`;
+          const yourPickHtml = (isPicked && !isAnsOpt)
+            ? ` <span class="text-[11px] font-semibold text-rose-600 dark:text-rose-300">（あなたの選択）</span>`
+            : '';
           const note = highlightDotcomText(buildPerChoiceNote(q, origIdx, isAnsOpt));
           return `
             <div class="exp-item-sep">
@@ -9517,7 +9534,7 @@
                 <span class="exp-num-badge ${badgeCls}">${dispIdx + 1}</span>
                 <div class="flex-1 min-w-0">
                   <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-[1.7]">“${escapeNoteHtml(choiceText)}”</p>
-                  <div class="text-xs sm:text-sm leading-[1.7] text-slate-800 dark:text-slate-100">${verdictHtml} ${note}</div>
+                  <div class="text-xs sm:text-sm leading-[1.7] text-slate-800 dark:text-slate-100">${verdictHtml} ${note}${yourPickHtml}</div>
                 </div>
               </div>
             </div>
@@ -9525,7 +9542,7 @@
         }).join('');
       }
 
-      const concludeHtml = `<div class="exp-conclude text-slate-900 dark:text-slate-100">したがって <span class="exp-red">[${ansDisp}]</span> が正解です。</div>`;
+      const concludeHtml = '';
       const summaryText = (q.summary && String(q.summary).trim())
         ? String(q.summary).trim()
         : buildSummaryTakeaway(q, ansDisp);
@@ -9896,7 +9913,7 @@
           if (showExplain) {
             if (idx === q.answer) {
               style = 'bg-emerald-500/15 border-emerald-400/70 text-emerald-900 dark:text-emerald-100 font-medium';
-              badgeStyle = 'bg-[#1cc997] text-[#052e23]';
+              badgeStyle = 'bg-[#1cc997] text-white';
             } else if (idx === selected && selected !== q.answer) {
               style = 'bg-rose-500/15 border-rose-400/70 text-rose-900 dark:text-rose-100';
               badgeStyle = 'bg-rose-600 text-white';
@@ -9905,7 +9922,7 @@
             }
           } else if (selected === idx) {
             style = 'bg-[#1cc997]/15 border-[#1cc997] text-emerald-900 dark:text-emerald-100';
-            badgeStyle = 'bg-[#1cc997] text-[#052e23]';
+            badgeStyle = 'bg-[#1cc997] text-white';
           }
 
           const memoMap = state.choiceMemos[q.id] || {};
